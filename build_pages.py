@@ -1,14 +1,19 @@
-"""Genera las 5 páginas HTML de KódIA con encabezado y pie compartidos.
+"""Genera las 5 páginas HTML de KaFeIA con encabezado y pie compartidos.
 Uso: python build_pages.py  ->  escribe los .html en frontend/
 """
 from pathlib import Path
 
-SITE_URL = "https://fernandolf.github.io/kodia"  # <- cambia por tu dominio cuando lo compres
+SITE_URL = "https://fernandolf.github.io/kafeia"  # <- cambia por tu dominio cuando lo compres
 EMAIL = "hola@tudominio.com"  # <- correo de contacto
 GITHUB_URL = "https://github.com/FernandoLF"
 FUNDADOR = "Fernando López"
 PORTAFOLIO_URL = "https://fernandolf.github.io"
+LEMA = "Código, café e IA para que tu marca despierte"
+# Catálogo de demos publicado (Cloudflare Pages). Vacío = las tarjetas piden el enlace por WhatsApp.
+DEMOS_URL = ""
 OUT = Path(__file__).parent / "frontend"
+
+LOGO = '<span class="logo__tag">&lt;</span>Ka<span class="logo__fe">Fe</span><span class="logo__ia">IA</span><span class="logo__tag">/&gt;</span>'
 
 # (href, etiqueta, submenú)
 NAV = [
@@ -58,7 +63,7 @@ def header(active: str) -> str:
     return f"""  <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <nav class="nav container" aria-label="Principal">
-      <a class="logo" href="index.html" aria-label="KódIA, inicio">Kód<span>IA</span></a>
+      <a class="logo" href="index.html" aria-label="KaFeIA, inicio">{LOGO}</a>
       <ul class="nav-links">
 {links}
       </ul>
@@ -72,8 +77,9 @@ FOOTER = f"""  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="logo" href="index.html">Kód<span>IA</span></a>
-          <p style="margin-top:14px">Páginas web, software para negocios y capacitación en IA. Desde Guatemala para todo el mundo hispanohablante.</p>
+          <a class="logo" href="index.html" aria-label="KaFeIA, inicio">{LOGO}</a>
+          <p class="footer-lema">{LEMA}.</p>
+          <p>Páginas web que capturan miradas, software para negocios y capacitación en IA. Desde Guatemala para todo el mundo hispanohablante.</p>
         </div>
         <div>
           <h4>Navegación</h4>
@@ -91,7 +97,7 @@ FOOTER = f"""  <footer class="site-footer">
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">© <span data-year></span> KódIA. Hecho a la medida, sin plantillas. · Fundada por <a href="{PORTAFOLIO_URL}" target="_blank" rel="noopener">{FUNDADOR}</a></div>
+      <div class="footer-bottom">© <span data-year></span> KaFeIA. Hecho a la medida, sin plantillas. · Fundada por Katherine y <a href="{PORTAFOLIO_URL}" target="_blank" rel="noopener">{FUNDADOR}</a></div>
     </div>
   </footer>
 
@@ -112,18 +118,21 @@ def head(file: str, title: str, description: str, extra: str = "") -> str:
   <title>{title}</title>
   <meta name="description" content="{description}" />
   <link rel="canonical" href="{url}" />
-  <meta name="theme-color" content="#060d1f" />
+  <meta name="theme-color" content="#140c07" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_LA" />
-  <meta property="og:site_name" content="KódIA" />
+  <meta property="og:site_name" content="KaFeIA" />
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{description}" />
   <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{SITE_URL}/img/compartir.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23060d1f'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%2322d3ee' font-family='Arial' font-weight='bold'>K</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23140c07'/><path d='M22 44h48v12a24 24 0 0 1-48 0z' fill='%23f5e9d8'/><path d='M69 49h5a8 8 0 0 1 0 16h-7' fill='none' stroke='%23f5e9d8' stroke-width='6'/><path d='M38 36c-5-6 5-9 0-16M54 36c-5-6 5-9 0-16' fill='none' stroke='%23e3a15b' stroke-width='5' stroke-linecap='round'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 {extra}</head>
 <body>
@@ -133,8 +142,8 @@ def head(file: str, title: str, description: str, extra: str = "") -> str:
 CTA_BAND = """    <section class="section">
       <div class="container">
         <div class="cta-band reveal">
-          <h2>¿Listo para que tu negocio <span class="gradient-text">destaque en internet</span>?</h2>
-          <p class="lead" style="margin-inline:auto">Cuéntale tu proyecto a nuestro asistente con IA y recibe una orientación inicial en minutos. Sin compromiso.</p>
+          <h2>¿Le servimos un café <span class="gradient-text">a tu marca</span>?</h2>
+          <p class="lead" style="margin-inline:auto">Cuéntale tu proyecto a nuestro asistente con IA y recibe una orientación inicial en minutos. Sin compromiso, y con todo el gusto.</p>
           <div class="btn-row" style="justify-content:center">
             <a class="btn btn--primary" href="#" data-open-assistant>✦ Cuéntame tu proyecto</a>
             <a class="btn btn--ghost" href="#" data-wa>Escríbenos por WhatsApp</a>
@@ -148,8 +157,10 @@ SCHEMA = f"""  <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "KódIA",
-    "description": "Landing pages, sitios web y tiendas en línea a la medida, software en la nube para salones de belleza y clínicas, y capacitación en IA.",
+    "name": "KaFeIA",
+    "slogan": "{LEMA}",
+    "description": "Landing pages, sitios web y tiendas en línea a la medida que capturan la atención, software en la nube para salones de belleza y clínicas, y capacitación en IA.",
+    "founder": [{{ "@type": "Person", "name": "Katherine" }}, {{ "@type": "Person", "name": "{FUNDADOR}", "url": "{PORTAFOLIO_URL}" }}],
     "url": "{SITE_URL}",
     "areaServed": ["GT", "MX", "US", "CA", "ES", "CO", "AR", "CL", "PE", "SV", "HN", "CR", "PA"],
     "address": {{ "@type": "PostalAddress", "addressLocality": "Ciudad de Guatemala", "addressCountry": "GT" }},
@@ -161,111 +172,210 @@ SCHEMA = f"""  <script type="application/ld+json">
 
 # ------------------------------------------------------------------ PÁGINAS
 
+DEMOS = [
+    ("acuario", "Acuario Azulmar", "Landing page",
+     "Una pecera en 3D: bajas a 200 metros de profundidad con peces que nadan y sueltan burbujas."),
+    ("clinica", "Clínica Sonrisa Viva", "Landing page",
+     "Recorres la clínica sala por sala mientras un diente en 3D se repara frente a ti."),
+    ("agencia", "Rumbo Quetzal", "Landing page",
+     "Un globo terráqueo en 3D: el avión despega de Guatemala y vuela a cada destino."),
+    ("turismo", "Camino Chapín", "Sitio web",
+     "Del mapa al camino: recorres Guatemala parada por parada, con su platillo, idioma y traje."),
+]
+
+
+def demo_cards() -> str:
+    """Fotos colgadas de un tendedero, como en la pared de una cafetería."""
+    fotos = []
+    for slug, nombre, tipo, texto in DEMOS:
+        if DEMOS_URL:
+            enlace = f'<a class="foto__ver" href="{DEMOS_URL}/{slug}/" target="_blank" rel="noopener">Ver la demo →</a>'
+        else:
+            enlace = f'<a class="foto__ver" href="#" data-wa="¡Hola KaFeIA! Quiero ver la demo {nombre}.">Pide el enlace de la demo →</a>'
+        fotos.append(f"""          <article class="foto foto--{slug} reveal">
+            <span class="foto__gancho" aria-hidden="true"></span>
+            <img src="img/demos/{slug}.webp" width="800" height="420" alt="Vista del sitio demo {nombre}" loading="lazy" decoding="async" />
+            <span class="foto__tipo">{tipo}</span>
+            <h3>{nombre}</h3>
+            <p>{texto}</p>
+            {enlace}
+          </article>""")
+    return '        <div class="tendedero">\n' + "\n".join(fotos) + "\n        </div>\n"
+
+
+TAZA = """        <div class="hero-art taza" aria-hidden="true">
+          <div class="hero-art__glow"></div>
+          <span class="grano grano--1"></span><span class="grano grano--2"></span><span class="grano grano--3"></span><span class="grano grano--4"></span>
+          <div class="hero-art__tilt">
+            <svg class="taza__svg" viewBox="0 0 420 470" role="presentation">
+              <defs>
+                <linearGradient id="ceramica" x1="0" x2="1">
+                  <stop offset="0" stop-color="#b9a38a" /><stop offset=".28" stop-color="#fffaf2" /><stop offset=".55" stop-color="#f3e6d3" /><stop offset="1" stop-color="#9c8468" />
+                </linearGradient>
+                <linearGradient id="plato" x1="0" x2="1">
+                  <stop offset="0" stop-color="#cdb99f" /><stop offset=".35" stop-color="#fffaf2" /><stop offset="1" stop-color="#a88f72" />
+                </linearGradient>
+                <radialGradient id="cafe" cx=".45" cy=".4" r=".7">
+                  <stop offset="0" stop-color="#c88a4e" /><stop offset=".45" stop-color="#7a4522" /><stop offset="1" stop-color="#3a1d0c" />
+                </radialGradient>
+                <filter id="humo" x="-30%" y="-30%" width="160%" height="160%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" />
+                  <feDisplacementMap in="SourceGraphic" scale="9" />
+                  <feGaussianBlur stdDeviation="1.2" />
+                </filter>
+                <filter id="difuso"><feGaussianBlur stdDeviation="5" /></filter>
+              </defs>
+              <ellipse cx="210" cy="438" rx="175" ry="22" fill="#000" opacity=".45" filter="url(#difuso)" />
+              <ellipse cx="210" cy="410" rx="170" ry="36" fill="url(#plato)" />
+              <ellipse cx="210" cy="404" rx="112" ry="20" fill="#d9c7ae" />
+              <path d="M318 262c64-8 70 84-6 86" fill="none" stroke="url(#ceramica)" stroke-width="22" stroke-linecap="round" />
+              <path d="M100 236c0 92 22 150 62 166h96c40-16 62-74 62-166z" fill="url(#ceramica)" />
+              <ellipse cx="210" cy="236" rx="110" ry="26" fill="#fdf7ee" />
+              <ellipse cx="210" cy="240" rx="98" ry="20" fill="url(#cafe)" />
+              <text class="taza__arte" x="210" y="252" text-anchor="middle" transform="translate(210 245) scale(1 .3) translate(-210 -245)">&lt;/&gt;</text>
+              <text class="taza__marca" x="210" y="330" text-anchor="middle">&lt;KaFeIA/&gt;</text>
+              <g class="vapor">
+                <path class="vapor__hilo" d="M170 222c-22-34 24-52 2-86s20-54 4-90" />
+                <path class="vapor__hilo vapor__hilo--2" d="M210 222c-20-34 26-50 4-86s22-56 2-94" />
+                <path class="vapor__hilo vapor__hilo--3" d="M250 222c-22-36 22-52 2-86s20-52 2-88" />
+              </g>
+              <g filter="url(#humo)">
+                <text class="vapor__glifo vapor__glifo--codigo" x="210" y="120" text-anchor="middle">&lt;/&gt;</text>
+                <text class="vapor__glifo vapor__glifo--ia" x="210" y="120" text-anchor="middle">IA</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+"""
+
 INDEX = """  <main id="main">
-    <section class="hero">
+    <section class="hero hero--cafe">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">✦ Desarrollo web + Inteligencia Artificial</span>
-          <h1>Sitios web a la medida que <span class="gradient-text">trabajan por tu negocio</span></h1>
-          <p class="lead">Diseñamos y programamos landing pages y sitios web rápidos, seguros y listos para Google. Sin plantillas, sin WordPress, y con la opción de integrar asistentes con IA que atienden a tus clientes 24/7.</p>
+          <span class="eyebrow">☕ Código · Café · IA</span>
+          <h1>Código, café e IA para que <span class="gradient-text">tu marca despierte</span></h1>
+          <p class="lead">Somos KaFeIA. Creamos páginas web y software que atrapan la mirada desde el primer segundo: tu empresa cobra vida en internet, se diferencia de su competencia y se siente hecha solo para ti.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#" data-open-assistant>✦ Cuéntame tu proyecto</a>
-            <a class="btn btn--ghost" href="servicios.html">Ver servicios</a>
+            <a class="btn btn--ghost" href="#menu-del-dia">Ver el menú</a>
           </div>
           <div class="hero-badges">
-            <span>Código 100% a la medida</span>
-            <span>Optimizado para Google</span>
-            <span>Atención en español</span>
+            <span>Un diseño distinto para cada cliente</span>
+            <span>Animaciones que se quedan en la memoria</span>
+            <span>Calidad de principio a fin</span>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="hero-art__glow"></div>
-          <div class="hero-art__tilt">
-            <img class="hero-art__img" src="img/hero-ilustracion.webp" width="1000" height="898" alt="" fetchpriority="high" decoding="async" />
-            <span class="hero-art__ping" style="--x:13.9%;--y:53.4%"></span>
-            <span class="hero-art__ping" style="--x:89.8%;--y:57.3%;--d:1.2s"></span>
-            <span class="hero-art__ping" style="--x:84%;--y:43.6%;--d:2.4s"></span>
-            <span class="hero-art__ping hero-art__ping--ai" style="--x:92.8%;--y:28.6%;--d:.6s"></span>
-            <span class="hero-art__spark" style="--x:6%;--y:18%"></span>
-            <span class="hero-art__spark" style="--x:58%;--y:4%;--d:1.5s"></span>
-            <span class="hero-art__spark" style="--x:97%;--y:78%;--d:.8s"></span>
-            <span class="hero-art__spark" style="--x:30%;--y:92%;--d:2.2s"></span>
-            <span class="hero-art__spark" style="--x:72%;--y:12%;--d:3s"></span>
-          </div>
+""" + TAZA + """      </div>
+    </section>
+
+    <section class="section section--alt despierta">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">La diferencia KaFeIA</span>
+          <h2>Una plantilla se queda dormida. <span class="gradient-text">Tu marca, no.</span></h2>
+          <p class="lead">Arrastra la taza y mira lo que pasa cuando a una página le servimos diseño propio, código hecho a mano y un toque de IA.</p>
         </div>
+        <figure class="comparador reveal">
+          <div class="maqueta maqueta--gris" aria-hidden="true">
+            <div class="mq-nav"><b class="mq-logo">LOGO</b><i></i><i></i><i></i></div>
+            <div class="mq-hero">
+              <div class="mq-texto"><b>Bienvenidos a nuestra página web</b><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p><span class="mq-btn">Leer más</span></div>
+              <div class="mq-img">✕</div>
+            </div>
+            <div class="mq-cards">
+              <div><i></i><b>Servicio 1</b><p>Lorem ipsum dolor sit amet.</p></div>
+              <div><i></i><b>Servicio 2</b><p>Lorem ipsum dolor sit amet.</p></div>
+              <div><i></i><b>Servicio 3</b><p>Lorem ipsum dolor sit amet.</p></div>
+            </div>
+          </div>
+          <div class="maqueta maqueta--viva" aria-hidden="true">
+            <div class="mq-nav"><b class="mq-logo">🥐 La Espiga</b><span>Pan</span><span>Pasteles</span><span>Pedidos</span></div>
+            <div class="mq-hero">
+              <div class="mq-texto"><b>Pan recién horneado, <em>a las 6 de la mañana</em></b><p>De masa madre, calientito y hecho en tu barrio.</p><span class="mq-btn">Pide por WhatsApp</span></div>
+              <div class="mq-img"><span class="mq-sol"></span><span class="mq-pan">🍞</span><span class="mq-vaho"></span></div>
+            </div>
+            <div class="mq-cards">
+              <div><i>🥐</i><b>Croissants</b><p>De mantequilla. Salen a las 7.</p></div>
+              <div><i>🎂</i><b>Pasteles</b><p>Por encargo, con tu diseño.</p></div>
+              <div><i>☕</i><b>Café</b><p>De Huehuetenango, recién molido.</p></div>
+            </div>
+          </div>
+          <div class="comparador__linea" aria-hidden="true"><span class="comparador__chorro"></span><span class="comparador__asa">☕</span></div>
+          <input class="comparador__rango" type="range" min="0" max="100" value="50" aria-label="Comparar la página con plantilla y la página hecha por KaFeIA" />
+          <span class="comparador__rotulo comparador__rotulo--izq" aria-hidden="true">Con plantilla</span>
+          <span class="comparador__rotulo comparador__rotulo--der" aria-hidden="true">Hecha por KaFeIA</span>
+          <figcaption class="sr-only">A la izquierda, una página gris de plantilla con textos de relleno. A la derecha, la misma página para una panadería, con colores, fotos y animaciones propias.</figcaption>
+        </figure>
+        <ul class="promesas">
+          <li class="reveal"><span>👀</span><div><h3>Capturamos la atención</h3><p>Movimiento, 3D e interacciones que hacen que tus visitantes se queden y te recuerden.</p></div></li>
+          <li class="reveal"><span>✨</span><div><h3>Tu marca cobra vida</h3><p>Tus colores, tu historia y tu personalidad, convertidos en una experiencia que solo tú tienes.</p></div></li>
+          <li class="reveal"><span>🏅</span><div><h3>Calidad que se nota</h3><p>Sitios rápidos, seguros y listos para Google. Algo que no todo mundo ofrece.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section recien">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Recién servidos</span>
+          <h2>Cada proyecto, <span class="gradient-text">una receta distinta</span></h2>
+          <p class="lead">Ninguno se parece al otro, porque ningún negocio es igual. Estas demos las preparamos para mostrarte lo que podemos hacer por el tuyo.</p>
+        </div>
+""" + demo_cards() + """      </div>
+    </section>
+
+    <section class="section section--alt proceso">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Cómo trabajamos</span>
+          <h2>Del grano <span class="gradient-text">a la taza</span></h2>
+          <p class="lead">Como el buen café de Guatemala: sin prisas en lo importante y con cuidado en cada paso.</p>
+        </div>
+        <ol class="ruta">
+          <li class="ruta__paso reveal"><span class="ruta__icono">🌱</span><h3>Cosecha</h3><p>Conversamos de tu negocio, tus clientes y lo que te hace único. Ahí está el grano.</p></li>
+          <li class="ruta__paso reveal"><span class="ruta__icono">🔥</span><h3>Tueste</h3><p>Diseñamos una propuesta visual con la personalidad de tu marca, antes de programar.</p></li>
+          <li class="ruta__paso reveal"><span class="ruta__icono">⚙️</span><h3>Molienda</h3><p>Programamos a mano, línea por línea, y usamos IA para hacerlo más rápido y más inteligente.</p></li>
+          <li class="ruta__paso reveal"><span class="ruta__icono">☕</span><h3>Servido</h3><p>Publicamos tu sitio, lo dejamos listo para Google y te enseñamos a usarlo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section menu-dia" id="menu-del-dia">
+      <div class="container">
+        <div class="pizarra reveal">
+          <header class="pizarra__head">
+            <span class="pizarra__sub">Hoy en KaFeIA</span>
+            <h2>Menú del día</h2>
+          </header>
+          <div class="pizarra__cols">
+            <div>
+              <h3>Páginas web</h3>
+              <ul>
+                <li><a href="servicios.html#landing"><span class="pz-nombre">Landing page</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q2,500</span></a><small>Un shot de impacto: una sola página con un objetivo.</small></li>
+                <li class="pz-favorita"><a href="servicios.html#sitios"><span class="pz-nombre">Sitio web</span><span class="pz-nota">¡la favorita!</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q4,500</span></a><small>El clásico de la casa: tu empresa completa, hasta 5 páginas.</small></li>
+                <li><a href="servicios.html#tienda"><span class="pz-nombre">Tienda en línea</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q8,000</span></a><small>Doble carga: catálogo, carrito y pagos las 24 horas.</small></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Software y extras</h3>
+              <ul>
+                <li><a href="salones.html"><span class="pz-nombre">Software para salones</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q250/mes</span></a><small>Agenda, cobros y comisiones con tu marca. Próximamente.</small></li>
+                <li><a href="clinicas.html"><span class="pz-nombre">Software para clínicas</span><span class="pz-puntos"></span><span class="pz-precio">a cotizar</span></a><small>Citas y expediente clínico en la nube. Próximamente.</small></li>
+                <li><a href="capacitacion.html"><span class="pz-nombre">Capacitación en IA</span><span class="pz-puntos"></span><span class="pz-precio">a tu medida</span></a><small>Talleres prácticos y en español, para ti o tu equipo.</small></li>
+                <li><a href="#" data-open-assistant><span class="pz-nombre">Asistente con IA</span><span class="pz-puntos"></span><span class="pz-precio">extra</span></a><small>Agrégalo a cualquier pedido: atiende a tus clientes 24/7.</small></li>
+              </ul>
+            </div>
+          </div>
+          <p class="pizarra__pie">Todo preparado al momento. Nada de plantillas recalentadas.</p>
+        </div>
+        <p class="pricing-note reveal">Precios en quetzales, pago único en páginas web. ¿Fuera de Guatemala? Te cotizamos en dólares.</p>
       </div>
     </section>
 
     <section class="section section--alt">
       <div class="container">
         <div class="section-head center reveal">
-          <span class="eyebrow">Lo que hacemos</span>
-          <h2>Todo lo que necesitas para <span class="gradient-text">crecer en internet</span></h2>
-        </div>
-        <div class="grid grid-4">
-          <article class="card reveal">
-            <div class="card__icon">🌐</div>
-            <h3>Páginas web</h3>
-            <p>Landing page, sitio web de 5 páginas o tienda en línea. Tres paquetes con precio claro desde el inicio.</p>
-            <a href="servicios.html">Ver paquetes →</a>
-          </article>
-          <article class="card reveal">
-            <div class="card__icon">💇</div>
-            <h3>Software para salones</h3>
-            <p>Agenda, clientes, cobros y comisiones en línea, con el logo y los colores de tu salón.</p>
-            <a href="salones.html">Conocer más →</a>
-          </article>
-          <article class="card reveal">
-            <div class="card__icon">🩺</div>
-            <h3>Software para clínicas</h3>
-            <p>Citas, pacientes y expediente clínico en la nube, con la imagen de tu clínica.</p>
-            <a href="clinicas.html">Conocer más →</a>
-          </article>
-          <article class="card reveal">
-            <div class="card__icon">🧠</div>
-            <h3>Capacitación en IA</h3>
-            <p>Aprende a usar la inteligencia artificial para ahorrar tiempo y vender más, con talleres prácticos y en español.</p>
-            <a href="capacitacion.html">Conocer más →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">¿Por qué KódIA?</span>
-          <h2>A la medida le gana a la plantilla</h2>
-          <p class="lead">Muchos sitios se arman con plantillas y plugins que los hacen lentos y difíciles de mantener. Nosotros programamos cada sitio desde cero, pensando en tu negocio.</p>
-        </div>
-        <div class="compare">
-          <div class="card bad reveal">
-            <h3>😩 Sitio con plantilla</h3>
-            <ul>
-              <li>Carga lenta por exceso de plugins</li>
-              <li>Pagos recurrentes por complementos</li>
-              <li>Actualizaciones que rompen el sitio</li>
-              <li>Diseño parecido al de muchos otros</li>
-            </ul>
-          </div>
-          <div class="card good reveal">
-            <h3>✨ Sitio a la medida KódIA</h3>
-            <ul>
-              <li>Carga rápida: solo el código que necesitas</li>
-              <li>Sin plugins que pagar mes a mes</li>
-              <li>Más seguro y estable en el tiempo</li>
-              <li>Diseño único y preparado para Google</li>
-              <li>Listo para integrar IA y APIs</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">El plus que nadie más te da</span>
+          <span class="eyebrow">El ingrediente secreto</span>
           <h2>Tu sitio, <span class="gradient-text">con inteligencia artificial</span></h2>
         </div>
         <div class="grid grid-3">
@@ -288,22 +398,8 @@ INDEX = """  <main id="main">
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">Cómo trabajamos</span>
-          <h2>De la idea a tu sitio publicado</h2>
-        </div>
-        <div class="grid grid-4 steps">
-          <article class="card step reveal"><h3>Conversamos</h3><p>Nos cuentas tu negocio, tus clientes y tus objetivos.</p></article>
-          <article class="card step reveal"><h3>Diseñamos</h3><p>Te mostramos una propuesta visual antes de programar.</p></article>
-          <article class="card step reveal"><h3>Desarrollamos</h3><p>Programamos tu sitio a la medida, rápido y seguro.</p></article>
-          <article class="card step reveal"><h3>Lanzamos</h3><p>Lo publicamos, lo optimizamos y te enseñamos a usarlo.</p></article>
-        </div>
-      </div>
-    </section>
-
 """ + CTA_BAND + "  </main>\n"
+
 
 SERVICIOS = """  <main id="main">
     <section class="page-hero">
@@ -328,7 +424,7 @@ SERVICIOS = """  <main id="main">
             <li>Ideal para anuncios en redes sociales</li>
           </ul>
           <p class="plan__time">⏱ Lista en 1 a 2 semanas</p>
-          <a class="btn btn--ghost" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Landing page.">Quiero mi landing</a>
+          <a class="btn btn--ghost" href="#" data-wa="¡Hola KaFeIA! Me interesa el paquete Landing page.">Quiero mi landing</a>
         </article>
         <article class="card card--featured plan reveal" id="sitios">
           <span class="plan__badge">Más elegido</span>
@@ -343,7 +439,7 @@ SERVICIOS = """  <main id="main">
             <li>Opcional: asistente con IA</li>
           </ul>
           <p class="plan__time">⏱ Listo en 3 a 4 semanas</p>
-          <a class="btn btn--primary" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Sitio web.">Quiero mi sitio web</a>
+          <a class="btn btn--primary" href="#" data-wa="¡Hola KaFeIA! Me interesa el paquete Sitio web.">Quiero mi sitio web</a>
         </article>
         <article class="card plan reveal" id="tienda">
           <div class="card__icon">🛒</div>
@@ -357,7 +453,7 @@ SERVICIOS = """  <main id="main">
             <li>Panel para subir tus productos</li>
           </ul>
           <p class="plan__time">⏱ Lista en 5 a 8 semanas</p>
-          <a class="btn btn--ghost" href="#" data-wa="¡Hola KódIA! Me interesa el paquete Tienda en línea.">Quiero mi tienda</a>
+          <a class="btn btn--ghost" href="#" data-wa="¡Hola KaFeIA! Me interesa el paquete Tienda en línea.">Quiero mi tienda</a>
         </article>
       </div>
       <p class="container pricing-note reveal">Precios en quetzales. Dominio y hosting se cotizan aparte según tu proyecto. ¿Fuera de Guatemala? Te cotizamos en dólares.</p>
@@ -461,38 +557,14 @@ PROYECTOS = """  <main id="main">
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Proyectos</span>
-        <h1>Así podría verse <span class="gradient-text">tu próximo sitio</span></h1>
-        <p class="lead">Estos son proyectos de demostración creados por KódIA para mostrar lo que podemos construir para distintos tipos de negocio.</p>
+        <h1>Así podría despertar <span class="gradient-text">tu próximo sitio</span></h1>
+        <p class="lead">Demos que preparamos en KaFeIA para distintos tipos de negocio. Cada una con su propio diseño, su propio menú y su propia forma de moverse: ninguna sale de una plantilla.</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top:20px">
-      <div class="container grid grid-3">
-        <article class="card demo-card reveal">
-          <div class="demo-card__preview demo-card__preview--clinic"><span class="tag">Proyecto demo</span>🩺</div>
-          <div class="demo-card__body">
-            <h3>Clínica médica</h3>
-            <p>Sitio informativo con especialidades, médicos y un asistente con IA que orienta al paciente y lo dirige a agendar su cita.</p>
-            <div class="chips"><span class="chip">Sitio informativo</span><span class="chip">Asistente IA</span><span class="chip">SEO local</span></div>
-          </div>
-        </article>
-        <article class="card demo-card reveal">
-          <div class="demo-card__preview demo-card__preview--hardware"><span class="tag">Proyecto demo</span>🔧</div>
-          <div class="demo-card__body">
-            <h3>Ferretería</h3>
-            <p>Landing page con catálogo destacado, promociones del mes y pedidos rápidos por WhatsApp.</p>
-            <div class="chips"><span class="chip">Landing page</span><span class="chip">WhatsApp</span><span class="chip">Catálogo</span></div>
-          </div>
-        </article>
-        <article class="card demo-card reveal">
-          <div class="demo-card__preview demo-card__preview--startup"><span class="tag">Proyecto demo</span>✨</div>
-          <div class="demo-card__body">
-            <h3>Emprendimiento</h3>
-            <p>Landing para lanzar un producto nuevo, con lista de espera e integración con redes sociales.</p>
-            <div class="chips"><span class="chip">Landing page</span><span class="chip">Formulario</span><span class="chip">API</span></div>
-          </div>
-        </article>
-      </div>
+    <section class="section recien" style="padding-top:20px">
+      <div class="container">
+""" + demo_cards() + """      </div>
     </section>
 
     <section class="section section--alt">
@@ -656,7 +728,7 @@ SALONES = software_page(
     ],
     "desde Q250 <small>al mes por sucursal</small>",
     "Precio especial para los primeros salones que se unan. Incluye actualizaciones y soporte.",
-    "¡Hola KódIA! Me interesa el software para salones.",
+    "¡Hola KaFeIA! Me interesa el software para salones.",
 )
 
 CLINICAS = software_page(
@@ -680,29 +752,29 @@ CLINICAS = software_page(
     ],
     "A cotizar",
     "Depende del número de médicos y consultorios. Escríbenos y te preparamos una propuesta.",
-    "¡Hola KódIA! Me interesa el software para clínicas.",
+    "¡Hola KaFeIA! Me interesa el software para clínicas.",
 )
 
 PAGES = [
-    ("index.html", "KódIA | Sitios web a la medida con inteligencia artificial",
-     "Landing pages y sitios web a la medida, rápidos, seguros y optimizados para Google, con asistentes de IA. Desde Guatemala para todo el mundo hispanohablante.",
+    ("index.html", "KaFeIA | Código, café e IA para que tu marca despierte",
+     "Páginas web y software a la medida que capturan la atención: tu marca cobra vida en internet y se diferencia. Sin plantillas, con IA. Desde Guatemala para todo el mundo hispanohablante.",
      INDEX, SCHEMA),
-    ("servicios.html", "Páginas web: landing page, sitio web y tienda en línea | KódIA",
+    ("servicios.html", "Páginas web: landing page, sitio web y tienda en línea | KaFeIA",
      "Paquetes de páginas web a la medida en Guatemala: landing page desde Q2,500, sitio web de 5 páginas desde Q4,500 y tienda en línea desde Q8,000.",
      SERVICIOS, ""),
-    ("salones.html", "Software para salones de belleza | KódIA",
+    ("salones.html", "Software para salones de belleza | KaFeIA",
      "Sistema en línea para salones de belleza, barberías y spas: agenda, recordatorios por WhatsApp, clientes, cobros y comisiones, con la marca de tu salón.",
      SALONES, ""),
-    ("clinicas.html", "Software para clínicas | KódIA",
+    ("clinicas.html", "Software para clínicas | KaFeIA",
      "Sistema en línea para clínicas: citas, recordatorios por WhatsApp, expediente clínico, recetas y cobros, con la marca de tu clínica.",
      CLINICAS, ""),
-    ("capacitacion.html", "Capacitación en inteligencia artificial | KódIA",
+    ("capacitacion.html", "Capacitación en inteligencia artificial | KaFeIA",
      "Talleres prácticos de IA en español para personas, emprendedores y empresas. Aprende a usar la inteligencia artificial para trabajar mejor y vender más.",
      CAPACITACION, ""),
-    ("proyectos.html", "Proyectos y demos | KódIA",
-     "Proyectos de demostración de KódIA: sitios web para clínicas, ferreterías y emprendimientos con asistentes de IA.",
+    ("proyectos.html", "Proyectos y demos | KaFeIA",
+     "Demos de KaFeIA: un acuario en 3D, una clínica dental, una agencia de viajes con globo terráqueo y un recorrido turístico por Guatemala.",
      PROYECTOS, ""),
-    ("contacto.html", "Contacto | KódIA",
+    ("contacto.html", "Contacto | KaFeIA",
      "Cuéntanos tu proyecto por nuestro asistente con IA, WhatsApp o correo. Respondemos en menos de 24 horas.",
      CONTACTO, ""),
 ]

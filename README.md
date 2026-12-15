@@ -1,4 +1,6 @@
-# KódIA: sitio web
+# KaFeIA: sitio web
+
+> Código, café e IA para que tu marca despierte. KaFeIA = Katherine + Fernando + IA.
 
 ```
 frontend/   -> súbelo a tu hosting (HTML, CSS, JS, robots.txt, sitemap.xml)
@@ -9,9 +11,10 @@ build_pages.py -> regenera las 5 páginas (encabezado y pie compartidos)
 ## 1. Antes de publicar: reemplaza los datos de ejemplo
 | Qué | Dónde |
 |---|---|
-| Número de WhatsApp | `frontend/js/main.js` → `KODIA_CONFIG.whatsapp` (ej. `50212345678`) |
-| URL del backend | `frontend/js/main.js` → `KODIA_CONFIG.apiUrl` |
+| Número de WhatsApp | `frontend/js/main.js` → `KAFEIA_CONFIG.whatsapp` (ej. `50212345678`) |
+| URL del backend | `frontend/js/main.js` → `KAFEIA_CONFIG.apiUrl` |
 | Dominio | `build_pages.py` → `SITE_URL` |
+| Enlace al catálogo de demos | `build_pages.py` → `DEMOS_URL` (vacío = las tarjetas piden el enlace por WhatsApp) |
 | Correo y GitHub | `build_pages.py` (busca `hola@tudominio.com` y `https://github.com/`) |
 
 Después de editar `build_pages.py`, ejecuta `python build_pages.py` para regenerar los HTML.
