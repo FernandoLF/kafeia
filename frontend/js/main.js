@@ -247,6 +247,11 @@ function initAssistant() {
     el.addEventListener("click", (e) => {
       e.preventDefault();
       open();
+      // data-asistente: la conversación arranca con lo que el visitante eligió (ej. "Soy profesional…")
+      const inicio = el.dataset.asistente;
+      if (inicio && messagesEl.querySelectorAll(".msg--user").length === 0) {
+        setTimeout(() => handleUser(inicio), 500);
+      }
     })
   );
 
