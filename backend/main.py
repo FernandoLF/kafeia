@@ -1,5 +1,5 @@
 """
-KódIA — Backend (FastAPI)
+KaFeIA — Backend (FastAPI)
 
 Endpoints:
   GET  /api/health   -> estado del servicio
@@ -40,7 +40,7 @@ SMTP_USER = os.getenv("SMTP_USER", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 NOTIFY_EMAIL = os.getenv("NOTIFY_EMAIL", "")
 
-app = FastAPI(title="KódIA API", docs_url=None, redoc_url=None)
+app = FastAPI(title="KaFeIA API", docs_url=None, redoc_url=None)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -65,7 +65,7 @@ def check_rate_limit(request: Request) -> None:
 
 
 # ------------------------------------------------------------------ asistente IA
-SYSTEM_PROMPT = """Eres el asistente virtual de KódIA, un emprendimiento con base en Guatemala que ofrece:
+SYSTEM_PROMPT = """Eres el asistente virtual de KaFeIA, un emprendimiento con base en Guatemala que ofrece:
 1) Páginas web a la medida, en tres paquetes (precios de referencia en quetzales, pago único):
    - Landing page (una sola página): desde Q2,500.
    - Sitio web (hasta 5 páginas: inicio, nosotros, servicios, galería, contacto): desde Q4,500.
@@ -77,7 +77,7 @@ SYSTEM_PROMPT = """Eres el asistente virtual de KódIA, un emprendimiento con ba
    la clínica. Precio a cotizar.
 4) Capacitación en uso de inteligencia artificial para personas, emprendedores y empresas.
 
-Diferenciador de KódIA: sitios programados a la medida, sin WordPress ni plantillas, lo que los hace más rápidos,
+Diferenciador de KaFeIA: sitios programados a la medida, sin WordPress ni plantillas, lo que los hace más rápidos,
 más seguros, sin plugins que pagar y mejor preparados para Google. Además pueden integrar asistentes con IA y APIs.
 Atendemos clientes de Guatemala, Latinoamérica, Estados Unidos, Canadá y España, en español.
 
@@ -93,7 +93,7 @@ Tu objetivo es entender el proyecto del visitante y llevarlo a hablar con el equ
 Cuando ya conozcas al menos el negocio, el servicio que necesita y su nombre, despídete invitándolo a continuar por
 WhatsApp y agrega AL FINAL de tu mensaje un resumen con exactamente este formato:
 [[RESUMEN]]
-¡Hola KódIA! Soy <nombre>.
+¡Hola KaFeIA! Soy <nombre>.
 • Mi negocio: ...
 • Necesito: ...
 • Sitio actual: ...
@@ -195,7 +195,7 @@ def notify_by_email(data: ContactRequest) -> None:
     if not (SMTP_HOST and SMTP_USER and SMTP_PASSWORD and NOTIFY_EMAIL):
         return
     msg = EmailMessage()
-    msg["Subject"] = f"Nuevo contacto KódIA: {data.nombre} ({data.servicio})"
+    msg["Subject"] = f"Nuevo contacto KaFeIA: {data.nombre} ({data.servicio})"
     msg["From"] = SMTP_USER
     msg["To"] = NOTIFY_EMAIL
     msg["Reply-To"] = data.email

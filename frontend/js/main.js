@@ -1,12 +1,13 @@
 /* =========================================================
-   KódIA — Interacción del sitio
+   KaFeIA — Interacción del sitio
    1) Menú móvil   2) Animaciones al hacer scroll
    3) Formulario de contacto   4) Asistente "Cuéntame tu proyecto"
+   5) Taza, comparador "la plantilla despierta" y ruta del grano
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (edita estos valores) ----------
-const KODIA_CONFIG = {
-  // URL de tu backend en Python (FastAPI). Ej: "https://api.kodia.com"
+const KAFEIA_CONFIG = {
+  // URL de tu backend en Python (FastAPI). Ej: "https://api.kafeia.com"
   // Vacío = sin backend: el asistente usa el modo guiado y el formulario abre WhatsApp.
   // Para probar el backend en tu PC: "http://localhost:8000"
   apiUrl: "",
@@ -15,10 +16,12 @@ const KODIA_CONFIG = {
 };
 
 const waLink = (text) =>
-  `https://wa.me/${KODIA_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  `https://wa.me/${KAFEIA_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 
 document.addEventListener("DOMContentLoaded", () => {
   initHeroArt();
+  initComparador();
+  initRuta();
   initMenu();
   initReveal();
   initYear();
@@ -83,7 +86,7 @@ function initYear() {
 
 function initWhatsAppLinks() {
   document.querySelectorAll("[data-wa]").forEach((el) => {
-    el.href = waLink(el.dataset.wa || "¡Hola KódIA! Me interesa conocer sus servicios.");
+    el.href = waLink(el.dataset.wa || "¡Hola KaFeIA! Me interesa conocer sus servicios.");
     el.target = "_blank";
     el.rel = "noopener";
   });
@@ -101,9 +104,9 @@ function initContactForm() {
     status.className = "form-status";
 
     // Sin backend: enviamos el mensaje directo por WhatsApp
-    if (!KODIA_CONFIG.apiUrl) {
+    if (!KAFEIA_CONFIG.apiUrl) {
       const text =
-        `¡Hola KódIA! Soy ${data.nombre || ""}${data.pais ? ` (${data.pais})` : ""}.\n` +
+        `¡Hola KaFeIA! Soy ${data.nombre || ""}${data.pais ? ` (${data.pais})` : ""}.\n` +
         `Correo: ${data.email || ""}\n` +
         `Servicio: ${data.servicio || ""}\n` +
         `${data.mensaje || ""}`;
@@ -116,7 +119,7 @@ function initContactForm() {
     status.textContent = "Enviando…";
 
     try {
-      const res = await fetch(`${KODIA_CONFIG.apiUrl}/api/contact`, {
+      const res = await fetch(`${KAFEIA_CONFIG.apiUrl}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -128,7 +131,7 @@ function initContactForm() {
     } catch {
       // Respaldo: si el backend no está disponible, abrimos WhatsApp con los datos
       const text =
-        `¡Hola KódIA! Soy ${data.nombre || ""}.\n` +
+        `¡Hola KaFeIA! Soy ${data.nombre || ""}.\n` +
         `Servicio: ${data.servicio || ""}\n` +
         `${data.mensaje || ""}`;
       status.classList.add("err");
@@ -147,12 +150,12 @@ function initAssistant() {
 
   const panel = document.createElement("section");
   panel.className = "ai-panel";
-  panel.setAttribute("aria-label", "Asistente de KódIA");
+  panel.setAttribute("aria-label", "Asistente de KaFeIA");
   panel.innerHTML = `
     <div class="ai-panel__head">
       <div class="ai-panel__title">
-        <div class="ai-panel__avatar">K</div>
-        <div><strong>Asistente KódIA</strong><small>● En línea</small></div>
+        <div class="ai-panel__avatar">☕</div>
+        <div><strong>Asistente KaFeIA</strong><small>● En línea</small></div>
       </div>
       <button class="ai-panel__close" aria-label="Cerrar asistente">×</button>
     </div>
@@ -227,7 +230,7 @@ function initAssistant() {
     if (!started) {
       started = true;
       addMessage(
-        "¡Hola! 👋 Soy el asistente de KódIA. Cuéntame sobre tu proyecto y te doy una orientación inicial en un par de minutos."
+        "¡Hola! 👋 Soy el asistente de KaFeIA. Cuéntame sobre tu proyecto y te doy una orientación inicial en un par de minutos."
       );
       setQuick(["Quiero una página web", "Software para mi negocio", "Me interesa aprender IA"]);
     }
@@ -261,7 +264,7 @@ function initAssistant() {
     if (offlineMode) return runOffline(text);
 
     // Sin backend configurado: pasamos directo al flujo guiado
-    if (!KODIA_CONFIG.apiUrl) {
+    if (!KAFEIA_CONFIG.apiUrl) {
       offlineMode = true;
       offlineStep = 0;
       offlineAnswers.inicio = text;
@@ -273,7 +276,7 @@ function initAssistant() {
     typing.classList.add("msg--typing");
 
     try {
-      const res = await fetch(`${KODIA_CONFIG.apiUrl}/api/chat`, {
+      const res = await fetch(`${KAFEIA_CONFIG.apiUrl}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: history.slice(-16) }),
@@ -283,7 +286,7 @@ function initAssistant() {
       typing.remove();
       addMessage(data.reply);
       history.push({ role: "assistant", content: data.reply });
-      if (data.handoff) showWhatsAppHandoff(data.summary || "¡Hola KódIA! Vengo del asistente de su sitio web.");
+      if (data.handoff) showWhatsAppHandoff(data.summary || "¡Hola KaFeIA! Vengo del asistente de su sitio web.");
     } catch {
       // Sin backend: cambiamos a un flujo guiado que también funciona
       typing.remove();
@@ -309,7 +312,7 @@ function initAssistant() {
     }
     const a = offlineAnswers;
     const summary =
-      `¡Hola KódIA! Soy ${a.nombre}.\n` +
+      `¡Hola KaFeIA! Soy ${a.nombre}.\n` +
       `• Mi negocio: ${a.negocio}\n` +
       `• Necesito: ${a.servicio}\n` +
       `• Sitio actual: ${a.sitio}\n` +
@@ -346,4 +349,82 @@ function initHeroArt() {
     tilt.style.setProperty("--ry", "0deg");
     tilt.style.setProperty("--rx", "0deg");
   });
+}
+
+// ---------- Comparador: plantilla dormida vs. marca despierta ----------
+// Al aparecer, el café "se sirve" solo y descubre la versión viva; después manda el usuario.
+function initComparador() {
+  const fig = document.querySelector(".comparador");
+  if (!fig) return;
+  const rango = fig.querySelector(".comparador__rango");
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tocado = false;
+  const fijar = (v) => fig.style.setProperty("--p", String(Math.max(0, Math.min(1, v))));
+
+  rango.addEventListener("input", () => {
+    tocado = true;
+    fijar(rango.value / 100);
+  });
+
+  if (quieto || !("IntersectionObserver" in window)) {
+    fijar(0.5);
+    return;
+  }
+  // Arranca casi todo en gris y el chorro avanza hacia la izquierda despertando la página
+  fijar(0.94);
+  rango.value = "94";
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const desde = 0.94, hasta = 0.38, dur = 2200;
+      const t0 = performance.now() + 350;
+      const paso = (t) => {
+        if (tocado) return;
+        const k = Math.max(0, Math.min(1, (t - t0) / dur));
+        const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // suave al entrar y al salir
+        const v = desde + (hasta - desde) * e;
+        fijar(v);
+        rango.value = String(Math.round(v * 100));
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    },
+    { threshold: 0.45 }
+  );
+  io.observe(fig);
+}
+
+// ---------- Ruta "del grano a la taza": la línea se llena con el scroll ----------
+function initRuta() {
+  const ruta = document.querySelector(".ruta");
+  if (!ruta) return;
+  const pasos = [...ruta.querySelectorAll(".ruta__paso")];
+  let actual = 0, meta = 0, corriendo = false;
+
+  const medir = () => {
+    const r = ruta.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // 0 cuando la ruta asoma por abajo; 1 cuando su final pasa el 60% de la pantalla
+    meta = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
+    if (!corriendo) { corriendo = true; requestAnimationFrame(animar); }
+  };
+  let previo = performance.now();
+  const animar = (t) => {
+    const dt = Math.min(0.05, (t - previo) / 1000);
+    previo = t;
+    actual += (meta - actual) * (1 - Math.exp(-dt * 6)); // amortiguado: nada de saltos
+    ruta.style.setProperty("--avance", actual.toFixed(4));
+    pasos.forEach((p, i) => p.classList.toggle("listo", actual >= (i / (pasos.length - 1)) * 0.98 - 0.02));
+    if (Math.abs(meta - actual) > 0.001) requestAnimationFrame(animar);
+    else corriendo = false;
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    ruta.style.setProperty("--avance", "1");
+    pasos.forEach((p) => p.classList.add("listo"));
+    return;
+  }
+  window.addEventListener("scroll", medir, { passive: true });
+  window.addEventListener("resize", medir);
+  medir();
 }
