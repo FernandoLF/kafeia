@@ -884,3 +884,99 @@ body::before {
   .vaso__icono { font-size: 1.1rem; bottom: 6px; }
   .vaso__pide { justify-self: start; margin-top: 8px; }
 }
+
+/* =========================================================
+   Paquete Premium y juego «Prepara tu café»
+   ========================================================= */
+.plan--premium { box-shadow: 0 24px 60px rgba(224, 82, 58, 0.22); }
+.plan--premium h2 { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pizarra__pie a { color: var(--caramelo); white-space: nowrap; }
+
+.cafe { display: grid; grid-template-columns: minmax(260px, 0.8fr) 1.2fr; gap: clamp(24px, 5vw, 60px); align-items: start; }
+.cafe__taza { position: sticky; top: 100px; text-align: center; }
+.cafe__escena { position: relative; width: min(300px, 80%); aspect-ratio: 1 / 1.02; margin: 0 auto; }
+.cafe__vaso {
+  position: absolute; left: 12%; right: 22%; top: 22%; bottom: 14%; overflow: hidden;
+  border-radius: 8px 8px 46% 46% / 8px 8px 30% 30%; background: linear-gradient(90deg, #efe4d4, #fffaf2 45%, #e4d5c0);
+  box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.18), 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+.cafe__liquido {
+  position: absolute; left: 7%; right: 7%; bottom: 7%; height: calc(var(--lleno, 0.18) * 84%); border-radius: 4px 4px 44% 44% / 4px 4px 26% 26%;
+  background: linear-gradient(180deg, #a8673b, #5a2f17 60%, #3a1d0e);
+  transition: height 0.9s cubic-bezier(.22, .61, .36, 1);
+}
+.cafe__espuma {
+  position: absolute; left: 7%; right: 7%; height: 10%; bottom: calc(7% + var(--lleno, 0.18) * 84% - 6%); border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #f6e2c4, #d9a979 70%); opacity: 0.9;
+  transition: bottom 0.9s cubic-bezier(.22, .61, .36, 1);
+}
+.cafe__asa { position: absolute; right: 6%; top: 36%; width: 22%; height: 30%; border: 10px solid #eadcc8; border-left: 0; border-radius: 0 50% 50% 0; }
+.cafe__plato { position: absolute; left: 0; right: 10%; bottom: 6%; height: 10%; border-radius: 50%; background: radial-gradient(ellipse, #fffaf2 30%, #d8c6ae 70%); z-index: -1; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35); }
+.cafe__caen { position: absolute; inset: 0; pointer-events: none; }
+.cafe__gota { position: absolute; left: 50%; top: -20%; font-size: 1.6rem; animation: cae 0.9s cubic-bezier(.5, 0, .75, .4) forwards; }
+@keyframes cae { 0% { translate: -50% 0; opacity: 0; } 15% { opacity: 1; } 100% { translate: -50% 260%; opacity: 0; scale: 0.6; } }
+.cafe__vapor { position: absolute; left: 22%; right: 32%; top: 0; height: 26%; display: flex; justify-content: space-around; opacity: 0; transition: opacity 1s; }
+.cafe__vapor i { width: 10px; border-radius: 10px; background: linear-gradient(0deg, rgba(255, 255, 255, 0.55), transparent); animation: vapor 3s ease-in-out infinite; }
+.cafe__vapor i:nth-child(2) { animation-delay: -1s; } .cafe__vapor i:nth-child(3) { animation-delay: -2s; }
+@keyframes vapor { 0% { translate: 0 30%; opacity: 0; scale: 1 0.6; } 50% { opacity: 1; } 100% { translate: 6px -40%; opacity: 0; scale: 1.4 1; } }
+.cafe__estrella { position: absolute; right: 8%; top: 4%; font-size: 2.2rem; color: #ffd36b; text-shadow: 0 0 24px rgba(255, 211, 107, 0.8); opacity: 0; scale: 0.3; transition: opacity 0.6s, scale 0.8s cubic-bezier(.34, 1.56, .64, 1); }
+.cafe[data-nivel="premium"] .cafe__vapor { opacity: 1; }
+.cafe[data-nivel="premium"] .cafe__estrella { opacity: 1; scale: 1; }
+.cafe[data-nivel="premium"] .cafe__vaso { box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.18), 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 60px rgba(255, 190, 110, 0.45); }
+.cafe__nivel { margin: 14px 0 4px; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.cafe[data-nivel="premium"] .cafe__nivel-nombre { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cafe__mini { display: none; }
+.cafe__aroma { color: var(--muted); font-size: 0.92rem; display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.cafe__puntos { display: inline-flex; gap: 6px; }
+.cafe__puntos i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #ffd36b; transition: background 0.4s; }
+.cafe__puntos i.lleno { background: #ffd36b; }
+.cafe__paso { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; margin: 0 0 14px; }
+.cafe__paso span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gradient); color: #1a0f08; font-size: 0.95rem; }
+.cafe__bases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
+.cafe__base, .cafe__ing {
+  all: unset; box-sizing: border-box; cursor: pointer; border-radius: 16px; border: 2px solid var(--border); background: var(--card);
+  transition: border-color 0.3s, background 0.3s, translate 0.3s, scale 0.12s; -webkit-tap-highlight-color: transparent;
+}
+.cafe__base { display: grid; gap: 2px; padding: 14px; min-height: 92px; }
+.cafe__base b { font-size: 1rem; }
+.cafe__base span { color: var(--muted); font-size: 0.85rem; }
+.cafe__base small { color: var(--caramelo); font-weight: 700; }
+.cafe__base:hover, .cafe__ing:hover { translate: 0 -2px; border-color: rgba(227, 161, 91, 0.5); }
+.cafe__base:active, .cafe__ing:active, .cafe__pedir:active { scale: 0.95; }
+.cafe__base:focus-visible, .cafe__ing:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 3px; }
+.cafe__base[aria-checked="true"] { border-color: var(--caramelo); background: rgba(227, 161, 91, 0.14); }
+.cafe__ingredientes { list-style: none; padding: 0; margin: 0 0 26px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.cafe__ing { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 14px; }
+.cafe__ing span { font-size: 1.3rem; }
+.cafe__ing b { font-weight: 600; font-size: 0.93rem; }
+.cafe__ing small { color: var(--muted); font-weight: 600; }
+.cafe__ing[aria-pressed="true"] { border-color: var(--caramelo); background: rgba(227, 161, 91, 0.16); }
+.cafe__ing[aria-pressed="true"] small::before { content: "✓ "; color: var(--hoja); }
+.cafe__ing--estrella { border-style: dashed; border-color: rgba(255, 211, 107, 0.4); }
+.cafe__ing--estrella[aria-pressed="true"] { border-style: solid; border-color: #ffd36b; background: rgba(255, 211, 107, 0.12); }
+.cafe__cuenta { padding: 22px; border-radius: var(--radius); background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border); display: grid; gap: 10px; justify-items: start; }
+.cafe__total { margin: 0; display: flex; align-items: baseline; gap: 12px; }
+.cafe__total small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; }
+.cafe__total b { font-family: var(--font-display); font-size: 2.4rem; font-variant-numeric: tabular-nums; }
+.cafe__premio { margin: 0; color: #ffd36b; font-weight: 600; display: none; }
+.cafe[data-nivel="premium"] .cafe__premio { display: block; animation: aparece-premio 0.6s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes aparece-premio { from { opacity: 0; scale: 0.9; } }
+.cafe__pedir { min-height: 52px; }
+.cafe__wa { color: var(--muted); padding: 10px 2px; }
+.cafe__nota { margin: 0; color: var(--muted); font-size: 0.82rem; }
+@media (max-width: 900px) {
+  .cafe { grid-template-columns: 1fr; }
+  .cafe__taza { position: sticky; top: 64px; z-index: 5; display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 4px 14px; text-align: left; padding: 10px 14px; border-radius: var(--radius); background: rgba(26, 15, 8, 0.94); border: 1px solid var(--border); backdrop-filter: blur(8px); }
+  .cafe__escena { grid-row: span 3; width: 96px; }
+  .cafe__mini { display: block; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--caramelo); font-variant-numeric: tabular-nums; }
+  .cafe__nivel { margin: 0; font-size: 1.2rem; }
+  .cafe__aroma { justify-content: flex-start; font-size: 0.8rem; }
+  .cafe__bases, .cafe__ingredientes { grid-template-columns: 1fr; }
+  .cafe__base { min-height: 0; grid-template-columns: 1fr auto; }
+  .cafe__base span { grid-column: 1; }
+  .cafe__base small { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafe__vapor i, .cafe__gota { animation: none; }
+  .cafe__liquido, .cafe__espuma { transition: none; }
+}

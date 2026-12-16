@@ -3,6 +3,7 @@
    1) Menú móvil   2) Animaciones al hacer scroll
    3) Formulario de contacto   4) Asistente "Cuéntame tu proyecto"
    5) Taza, comparador "la plantilla despierta" y ruta del grano
+   6) Juego "Prepara tu café": arma tu sitio y mira el precio
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (edita estos valores) ----------
@@ -27,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initYear();
   initWhatsAppLinks();
   initContactForm();
+  initCafe();
   initAssistant();
 });
 
@@ -432,4 +434,105 @@ function initRuta() {
   window.addEventListener("scroll", medir, { passive: true });
   window.addEventListener("resize", medir);
   medir();
+}
+
+// ---------- 6) Prepara tu café: la base es el tipo de sitio y los ingredientes, las funciones ----------
+// Precios en quetzales: edítalos aquí. Con 2 ingredientes ★ (inmersivos) la taza se vuelve Premium.
+const CAFE = {
+  bases: {
+    landing: { nombre: "Landing", taza: "Espresso", precio: 2500 },
+    sitio: { nombre: "Sitio web", taza: "Americano", precio: 4500 },
+    tienda: { nombre: "Tienda en línea", taza: "Doble carga", precio: 8000 },
+  },
+  ingredientes: {
+    ia: { nombre: "Asistente con IA", precio: 1500, icono: "🤖" },
+    reservas: { nombre: "Reservas o citas", precio: 1200, icono: "📅" },
+    idioma: { nombre: "Segundo idioma", precio: 800, icono: "🌎" },
+    textos: { nombre: "Textos por nosotros", precio: 600, icono: "✍️" },
+    particulas: { nombre: "Animación y partículas", precio: 1500, icono: "✨", estrella: true },
+    sonido: { nombre: "Sonido ambiente 3D", precio: 1000, icono: "🎧", estrella: true },
+    escena3d: { nombre: "Escena en 3D", precio: 2500, icono: "🧊", estrella: true },
+    juego: { nombre: "Experiencia interactiva", precio: 2000, icono: "🎮", estrella: true },
+  },
+  estrellasPremium: 2,
+  tazaLlena: 16000, // con este total la taza queda llena
+};
+
+function initCafe() {
+  const raiz = document.querySelector(".cafe");
+  if (!raiz) return;
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const estado = { base: "landing", ings: new Set() };
+  const total = raiz.querySelector(".cafe__total b");
+  const mini = raiz.querySelector(".cafe__mini");
+  const nivel = raiz.querySelector(".cafe__nivel-nombre");
+  const falta = raiz.querySelector(".cafe__falta");
+  const puntos = raiz.querySelectorAll(".cafe__puntos i");
+  const caen = raiz.querySelector(".cafe__caen");
+  const pedir = raiz.querySelector(".cafe__pedir");
+  const wa = raiz.querySelector(".cafe__wa");
+  const formato = (n) => `Q${n.toLocaleString("en-US")}`;
+  let mostrado = CAFE.bases.landing.precio;
+  let animando = 0;
+
+  // El total cuenta hacia el nuevo precio en vez de saltar
+  const contar = (meta) => {
+    cancelAnimationFrame(animando);
+    if (quieto) { mostrado = meta; total.textContent = formato(meta); if (mini) mini.textContent = formato(meta); return; }
+    const desde = mostrado, inicio = performance.now();
+    const paso = (ahora) => {
+      const t = Math.min(1, (ahora - inicio) / 600);
+      mostrado = Math.round(desde + (meta - desde) * (1 - Math.pow(1 - t, 3)));
+      total.textContent = formato(mostrado);
+      if (mini) mini.textContent = formato(mostrado);
+      if (t < 1) animando = requestAnimationFrame(paso);
+    };
+    animando = requestAnimationFrame(paso);
+  };
+
+  // Un ingrediente que cae en la taza
+  const soltar = (icono) => {
+    if (quieto || !caen) return;
+    const g = document.createElement("span");
+    g.className = "cafe__gota";
+    g.textContent = icono;
+    caen.append(g);
+    g.addEventListener("animationend", () => g.remove());
+  };
+
+  const pintar = () => {
+    const base = CAFE.bases[estado.base];
+    const elegidos = [...estado.ings].map((k) => CAFE.ingredientes[k]);
+    const suma = base.precio + elegidos.reduce((a, i) => a + i.precio, 0);
+    const estrellas = elegidos.filter((i) => i.estrella).length;
+    const premium = estrellas >= CAFE.estrellasPremium;
+    raiz.dataset.nivel = premium ? "premium" : estado.base;
+    raiz.style.setProperty("--lleno", Math.min(1, 0.18 + (suma / CAFE.tazaLlena) * 0.82).toFixed(3));
+    contar(suma);
+    if (nivel) nivel.textContent = premium ? `★ ${base.nombre} Premium` : base.nombre;
+    puntos.forEach((p, i) => p.classList.toggle("lleno", i < estrellas));
+    const faltan = Math.max(0, CAFE.estrellasPremium - estrellas);
+    if (falta) falta.textContent = faltan === 0 ? "¡Aroma completo!" : `Te ${faltan === 1 ? "falta 1 ingrediente" : `faltan ${faltan} ingredientes`} ★ para el Premium`;
+    // La receta viaja al chat y a WhatsApp
+    const receta = `¡Hola KaFeIA! Preparé mi café: ${base.nombre}${premium ? " ★ Premium" : ""}` +
+      (elegidos.length ? ` con: ${elegidos.map((i) => i.nombre).join(", ")}` : "") +
+      `. Total estimado ${formato(suma)}. ¿Me ayudan a armarlo?`;
+    if (pedir) pedir.dataset.asistente = receta;
+    if (wa) wa.href = waLink(receta);
+  };
+
+  raiz.querySelectorAll(".cafe__base").forEach((b) => b.addEventListener("click", () => {
+    estado.base = b.dataset.base;
+    raiz.querySelectorAll(".cafe__base").forEach((o) => o.setAttribute("aria-checked", String(o === b)));
+    soltar("☕");
+    pintar();
+  }));
+  raiz.querySelectorAll(".cafe__ing").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.ing;
+    const sumar = !estado.ings.has(k);
+    if (sumar) { estado.ings.add(k); soltar(CAFE.ingredientes[k].icono); } else estado.ings.delete(k);
+    b.setAttribute("aria-pressed", String(sumar));
+    pintar();
+  }));
+  pintar();
 }
