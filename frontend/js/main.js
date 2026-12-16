@@ -4,6 +4,7 @@
    3) Formulario de contacto   4) Asistente "Cuéntame tu proyecto"
    5) Taza, comparador "la plantilla despierta" y camino del grano
    6) Juego "Prepara tu café": arma tu sitio y mira el precio
+   7) Pedir cotización: el pedido llega por WhatsApp con su código
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (edita estos valores) ----------
@@ -543,6 +544,7 @@ function initCafe() {
   const wa = raiz.querySelector(".cafe__wa");
   const formato = (n) => `Q${n.toLocaleString("en-US")}`;
   let mostrado = CAFE.bases.landing.precio;
+  let pedido = null; // lo que eligió el visitante; lo usa el diálogo de cotización
   let animando = 0;
 
   // El total cuenta hacia el nuevo precio en vez de saltar
@@ -610,8 +612,8 @@ function initCafe() {
       (postres.length ? `. De postre: ${postres.map((p) => p.nombre).join(", ")}` : "") +
       (ganados.length ? `. Regalos de la casa: ${ganados.map((r) => r.nombre).join(", ")}` : "") +
       `. Total estimado ${formato(suma)}${mensual ? ` + ${formato(mensual)}/mes` : ""}. ¿Me ayudan a armarlo?`;
-    if (pedir) pedir.dataset.asistente = receta;
-    if (wa) wa.href = waLink(receta);
+    if (wa) wa.dataset.asistente = receta;
+    pedido = { base: estado.base, ings: [...estado.ings], postres: [...estado.postres], premium, suma, mensual };
   };
 
   raiz.querySelectorAll(".cafe__base").forEach((b) => b.addEventListener("click", () => {
@@ -635,4 +637,78 @@ function initCafe() {
     pintar();
   }));
   pintar();
+  if (pedir) initCotizar(pedir, () => pedido, formato);
+}
+
+// ---------- 7) Pedir cotización: el pedido viaja por WhatsApp con un código ----------
+// El código (KF1.…) lleva lo elegido en el café y los datos del cliente.
+// Fernando lo pega en su Mesa de documentos y salen la propuesta, la cotización y el contrato.
+const codigoPedido = (datos) => {
+  const bytes = new TextEncoder().encode(JSON.stringify(datos));
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return "KF1." + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+
+function initCotizar(boton, leerPedido, formato) {
+  const dialogo = document.getElementById("cotizar");
+  if (!dialogo || typeof dialogo.showModal !== "function") return;
+  const form = dialogo.querySelector(".cotizar__form");
+  const taza = dialogo.querySelector(".cotizar__taza");
+  const estadoEl = form.querySelector(".form-status");
+  const listo = dialogo.querySelector(".cotizar__listo");
+  const reabrir = dialogo.querySelector(".cotizar__reabrir");
+
+  const describir = (p) => {
+    const base = CAFE.bases[p.base];
+    const ings = p.ings.map((k) => CAFE.ingredientes[k].nombre);
+    return `${base.nombre}${p.premium ? " ★ Premium" : ""}${ings.length ? " con " + ings.join(", ") : ""}`;
+  };
+
+  boton.addEventListener("click", () => {
+    const p = leerPedido();
+    if (!p) return;
+    const postres = p.postres.map((k) => CAFE.postres[k].nombre);
+    taza.textContent = `☕ ${describir(p)}${postres.length ? ` · De postre: ${postres.join(", ")}` : ""} · Total estimado ${formato(p.suma)}${p.mensual ? ` + ${formato(p.mensual)}/mes` : ""}`;
+    form.hidden = false;
+    listo.hidden = true;
+    estadoEl.textContent = "";
+    estadoEl.className = "form-status";
+    dialogo.showModal();
+  });
+  dialogo.querySelector(".cotizar__cerrar").addEventListener("click", () => dialogo.close());
+  // Clic en el fondo oscuro también cierra
+  dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const invalido = [...form.querySelectorAll("[required]")].find((c) => !c.value.trim());
+    const correo = form.elements.correo;
+    if (invalido || (correo.value && !correo.checkValidity())) {
+      estadoEl.textContent = invalido ? "Escribe tu nombre, tu negocio y tu WhatsApp." : "Revisa tu correo.";
+      estadoEl.className = "form-status err";
+      (invalido || correo).focus();
+      return;
+    }
+    const p = leerPedido();
+    const v = (n) => form.elements[n].value.trim();
+    const datos = { v: 1, b: p.base, i: p.ings, p: p.postres, n: v("nombre"), ng: v("negocio"), t: v("tel"), c: v("correo"), pa: v("pais"), d: v("nota"), f: new Date().toISOString().slice(0, 10) };
+    const postres = p.postres.map((k) => CAFE.postres[k].nombre);
+    const mensaje = [
+      "¡Hola KaFeIA! Quiero mi cotización ☕",
+      `Nombre: ${datos.n}`,
+      `Negocio: ${datos.ng}`,
+      `Mi café: ${describir(p)}`,
+      postres.length ? `De postre: ${postres.join(", ")}` : "",
+      `Total estimado: ${formato(p.suma)}${p.mensual ? ` + ${formato(p.mensual)}/mes` : ""}`,
+      datos.d ? `Nota: ${datos.d}` : "",
+      "",
+      `Código de pedido (no lo borres): ${codigoPedido(datos)}`,
+    ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
+    const enlace = waLink(mensaje);
+    reabrir.href = enlace;
+    window.open(enlace, "_blank", "noopener");
+    form.hidden = true;
+    listo.hidden = false;
+  });
 }

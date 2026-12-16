@@ -630,14 +630,42 @@ SERVICIOS = """  <main id="main">
               <p class="cafe__total"><small>Tu taza</small> <b>Q2,500</b> <span class="cafe__mes"></span></p>
               <p class="cafe__resumen-regalos"></p>
               <p class="cafe__premio">★ ¡Premium desbloqueado! Tu sitio se va a sentir.</p>
-              <a class="btn btn--primary cafe__pedir" href="#" data-open-assistant data-asistente="">Enviar mi pedido</a>
-              <a class="cafe__wa" href="#" target="_blank" rel="noopener">o envíalo por WhatsApp</a>
+              <button class="btn btn--primary cafe__pedir" type="button" data-cotizar>Pedir mi cotización</button>
+              <a class="cafe__wa" href="#" data-open-assistant data-asistente="">o pregúntale primero al asistente</a>
               <p class="cafe__nota">Precio estimado en quetzales; la cotización exacta te la damos al conocer tu proyecto.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <dialog class="cotizar" id="cotizar" aria-labelledby="cotizar-titulo">
+      <button class="cotizar__cerrar" type="button" aria-label="Cerrar">×</button>
+      <form class="form cotizar__form" novalidate>
+        <span class="eyebrow">Tu cotización</span>
+        <h2 id="cotizar-titulo">Te mandamos tu propuesta en menos de 24 horas</h2>
+        <p class="cotizar__taza"></p>
+        <div class="form-row">
+          <div class="field"><label for="cot-nombre">Tu nombre</label><input id="cot-nombre" name="nombre" required autocomplete="name" maxlength="80" /></div>
+          <div class="field"><label for="cot-negocio">Tu negocio</label><input id="cot-negocio" name="negocio" required autocomplete="organization" maxlength="80" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="cot-tel">WhatsApp</label><input id="cot-tel" name="tel" type="tel" required autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ej. 5555 1234" /></div>
+          <div class="field"><label for="cot-correo">Correo <small>(opcional)</small></label><input id="cot-correo" name="correo" type="email" autocomplete="email" maxlength="80" /></div>
+        </div>
+        <div class="field"><label for="cot-pais">País</label><input id="cot-pais" name="pais" autocomplete="country-name" maxlength="40" value="Guatemala" /></div>
+        <div class="field"><label for="cot-nota">¿Algo que debamos saber? <small>(opcional)</small></label><textarea id="cot-nota" name="nota" maxlength="400" placeholder="Ej. ya tengo dominio, vendo a todo el país, lo necesito para marzo…"></textarea></div>
+        <button class="btn btn--primary" type="submit">Enviar por WhatsApp</button>
+        <p class="cotizar__ayuda">Se abre WhatsApp con tu pedido escrito. Solo tocas «enviar».</p>
+        <p class="form-status" role="status"></p>
+      </form>
+      <div class="cotizar__listo" hidden>
+        <p class="cotizar__check" aria-hidden="true">☕</p>
+        <h2>¡Pedido listo!</h2>
+        <p>En WhatsApp solo toca «enviar». Te respondemos con tu propuesta en PDF en menos de 24 horas.</p>
+        <p><a class="cotizar__reabrir" href="#" target="_blank" rel="noopener">¿No se abrió WhatsApp? Tócalo aquí</a></p>
+      </div>
+    </dialog>
 
     <section class="section">
       <div class="container">

@@ -39,6 +39,13 @@ Si el backend no está activo, el asistente igual funciona: cambia a un **modo g
   Comando de arranque: `uvicorn main:app --host 0.0.0.0 --port $PORT`.
   Configura las variables del `.env` en el panel del servicio y pon tu dominio en `ALLOWED_ORIGINS`.
 
+## Pedidos de cotización
+En **Servicios → «Prepara tu café»**, el botón **Pedir mi cotización** abre un formulario corto (nombre, negocio, WhatsApp, correo, país y una nota). Al enviarlo se abre WhatsApp con el pedido escrito y un **código de pedido** (`KF1.…`) que lleva lo elegido y los datos del cliente.
+
+Ese código se pega en la **Mesa de documentos** (carpeta privada `documentos-clientes/mesa`, fuera de este repositorio), que arma la propuesta, la cotización, el contrato, el formulario de inicio y la entrega en PDF. No pasa por ningún servidor.
+
+Si cambias un precio en `CAFE` (`frontend/js/main.js`), cámbialo también en `catalogo.js` de la Mesa.
+
 ## Seguridad y costos
 - La clave de la IA vive solo en el backend. Nunca la pongas en el JS ni subas `.env` a GitHub.
 - `RATE_LIMIT_PER_HOUR` limita los mensajes por visitante para controlar el gasto en tokens.
