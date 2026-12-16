@@ -952,7 +952,12 @@ body::before {
 .cafe__ing small { color: var(--muted); font-weight: 600; }
 .cafe__ing[aria-pressed="true"] { border-color: var(--caramelo); background: rgba(227, 161, 91, 0.16); }
 .cafe__ing[aria-pressed="true"] small::before { content: "✓ "; color: var(--hoja); }
-.cafe__ing--estrella { border-style: dashed; border-color: rgba(255, 211, 107, 0.4); }
+.cafe__ing--estrella { position: relative; border-style: dashed; border-color: rgba(255, 211, 107, 0.4); }
+/* La ★ va como insignia en la esquina: así nunca se cae a otra línea cuando el nombre es largo */
+.cafe__ing--estrella::before {
+  content: "★"; position: absolute; top: -10px; right: 14px; padding: 1px 8px; border-radius: 999px;
+  background: #ffd36b; color: #1a0f08; font-size: 0.72rem; font-weight: 700; line-height: 1.5; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
 .cafe__ing--estrella[aria-pressed="true"] { border-style: solid; border-color: #ffd36b; background: rgba(255, 211, 107, 0.12); }
 .cafe__cuenta { padding: 22px; border-radius: var(--radius); background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border); display: grid; gap: 10px; justify-items: start; }
 .cafe__total { margin: 0; display: flex; align-items: baseline; gap: 12px; }
