@@ -454,6 +454,20 @@ const CAFE = {
     escena3d: { nombre: "Escena en 3D", precio: 2500, icono: "🧊", estrella: true },
     juego: { nombre: "Experiencia interactiva", precio: 2000, icono: "🎮", estrella: true },
   },
+  // Regalos de la casa: con cada ingrediente de más se desbloquea uno (gancho para querer uno más)
+  regalos: [
+    { desde: 3, nombre: "Tu negocio en Google Maps", icono: "📍" },
+    { desde: 4, nombre: "Chatbot de preguntas frecuentes", icono: "💬" },
+    { desde: 5, nombre: "Estadísticas de tus visitas", icono: "📊" },
+    { desde: 6, nombre: "1 mes de cambios gratis", icono: "🎁" },
+  ],
+  // Postres: acompañan al sitio (mensual = se cobra cada mes)
+  postres: {
+    mantenimiento: { nombre: "Mantenimiento mensual", precio: 300, mensual: true, icono: "🍰" },
+    hosting: { nombre: "Dominio y hosting por 1 año", precio: 900, icono: "🍪" },
+    logo: { nombre: "Diseño de logo", precio: 800, icono: "🧁" },
+    redes: { nombre: "Kit para redes sociales", precio: 600, icono: "🍫" },
+  },
   estrellasPremium: 2,
   tazaLlena: 16000, // con este total la taza queda llena
 };
@@ -462,7 +476,12 @@ function initCafe() {
   const raiz = document.querySelector(".cafe");
   if (!raiz) return;
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const estado = { base: "landing", ings: new Set() };
+  const estado = { base: "landing", ings: new Set(), postres: new Set(), regalos: 0 };
+  const siguiente = raiz.querySelector(".regalos__siguiente");
+  const pista = raiz.querySelector(".cafe__pista");
+  const mes = raiz.querySelector(".cafe__mes");
+  const resumenRegalos = raiz.querySelector(".cafe__resumen-regalos");
+  const regalosLi = raiz.querySelectorAll(".regalo");
   const total = raiz.querySelector(".cafe__total b");
   const mini = raiz.querySelector(".cafe__mini");
   const nivel = raiz.querySelector(".cafe__nivel-nombre");
@@ -503,7 +522,28 @@ function initCafe() {
   const pintar = () => {
     const base = CAFE.bases[estado.base];
     const elegidos = [...estado.ings].map((k) => CAFE.ingredientes[k]);
-    const suma = base.precio + elegidos.reduce((a, i) => a + i.precio, 0);
+    const postres = [...estado.postres].map((k) => CAFE.postres[k]);
+    const suma = base.precio + elegidos.reduce((a, i) => a + i.precio, 0) + postres.filter((p) => !p.mensual).reduce((a, p) => a + p.precio, 0);
+    const mensual = postres.filter((p) => p.mensual).reduce((a, p) => a + p.precio, 0);
+    if (mes) mes.textContent = mensual ? `+ ${formato(mensual)}/mes` : "";
+
+    // Regalos: los que ya ganó, y cuánto le falta para el siguiente
+    const n = elegidos.length;
+    const ganados = CAFE.regalos.filter((r) => n >= r.desde);
+    const proximo = CAFE.regalos.find((r) => n < r.desde);
+    regalosLi.forEach((li) => {
+      const abierto = n >= Number(li.dataset.desde);
+      if (abierto && !li.classList.contains("abierto")) { li.classList.add("recien"); window.setTimeout(() => li.classList.remove("recien"), 900); }
+      li.classList.toggle("abierto", abierto);
+    });
+    if (ganados.length > estado.regalos) soltar(ganados[ganados.length - 1].icono);
+    estado.regalos = ganados.length;
+    const texto = proximo
+      ? `Agrega ${proximo.desde - n === 1 ? "1 ingrediente más" : `${proximo.desde - n} ingredientes más`} y te llevas ${proximo.icono} ${proximo.nombre}.`
+      : "¡Te llevas todos los regalos de la casa!";
+    if (siguiente) siguiente.textContent = texto;
+    if (pista) pista.textContent = proximo ? `+${proximo.desde - n} → ${proximo.icono} de regalo` : "🎁 ¡Todos los regalos!";
+    if (resumenRegalos) resumenRegalos.textContent = ganados.length ? `Incluye de regalo: ${ganados.map((r) => r.icono + " " + r.nombre).join(" · ")}` : "";
     const estrellas = elegidos.filter((i) => i.estrella).length;
     const premium = estrellas >= CAFE.estrellasPremium;
     raiz.dataset.nivel = premium ? "premium" : estado.base;
@@ -516,7 +556,9 @@ function initCafe() {
     // La receta viaja al chat y a WhatsApp
     const receta = `¡Hola KaFeIA! Preparé mi café: ${base.nombre}${premium ? " ★ Premium" : ""}` +
       (elegidos.length ? ` con: ${elegidos.map((i) => i.nombre).join(", ")}` : "") +
-      `. Total estimado ${formato(suma)}. ¿Me ayudan a armarlo?`;
+      (postres.length ? `. De postre: ${postres.map((p) => p.nombre).join(", ")}` : "") +
+      (ganados.length ? `. Regalos de la casa: ${ganados.map((r) => r.nombre).join(", ")}` : "") +
+      `. Total estimado ${formato(suma)}${mensual ? ` + ${formato(mensual)}/mes` : ""}. ¿Me ayudan a armarlo?`;
     if (pedir) pedir.dataset.asistente = receta;
     if (wa) wa.href = waLink(receta);
   };
@@ -527,7 +569,14 @@ function initCafe() {
     soltar("☕");
     pintar();
   }));
-  raiz.querySelectorAll(".cafe__ing").forEach((b) => b.addEventListener("click", () => {
+  raiz.querySelectorAll("[data-postre]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.postre;
+    const sumar = !estado.postres.has(k);
+    if (sumar) { estado.postres.add(k); soltar(CAFE.postres[k].icono); } else estado.postres.delete(k);
+    b.setAttribute("aria-pressed", String(sumar));
+    pintar();
+  }));
+  raiz.querySelectorAll(".cafe__ing[data-ing]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.ing;
     const sumar = !estado.ings.has(k);
     if (sumar) { estado.ings.add(k); soltar(CAFE.ingredientes[k].icono); } else estado.ings.delete(k);
