@@ -365,19 +365,67 @@ INDEX = """  <main id="main">
 """ + demo_cards() + """      </div>
     </section>
 
-    <section class="section section--alt proceso">
+    <section class="section section--alt camino" id="camino">
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Cómo trabajamos</span>
           <h2>Del grano <span class="gradient-text">a la taza</span></h2>
-          <p class="lead">Como el buen café de Guatemala: sin prisas en lo importante y con cuidado en cada paso.</p>
+          <p class="lead">Tu proyecto es un camino con cuatro paradas. Baja y recórrelo: así avanzamos juntos, sin prisas en lo importante.</p>
         </div>
-        <ol class="ruta">
-          <li class="ruta__paso reveal"><span class="ruta__icono">🌱</span><h3>Cosecha</h3><p>Conversamos de tu negocio, tus clientes y lo que te hace único. Ahí está el grano.</p></li>
-          <li class="ruta__paso reveal"><span class="ruta__icono">🔥</span><h3>Tueste</h3><p>Diseñamos una propuesta visual con la personalidad de tu marca, antes de programar.</p></li>
-          <li class="ruta__paso reveal"><span class="ruta__icono">⚙️</span><h3>Molienda</h3><p>Programamos a mano, línea por línea, y usamos IA para hacerlo más rápido y más inteligente.</p></li>
-          <li class="ruta__paso reveal"><span class="ruta__icono">☕</span><h3>Servido</h3><p>Publicamos tu sitio, lo dejamos listo para Google y te enseñamos a usarlo.</p></li>
-        </ol>
+        <div class="camino__mapa">
+          <svg class="camino__svg" aria-hidden="true"><path class="camino__fondo" /><path class="camino__trazo" /></svg>
+          <span class="camino__viajero" aria-hidden="true"><span>☕</span></span>
+          <ol class="camino__paradas">
+            <li class="parada">
+              <div class="parada__punto" aria-hidden="true"><span>🌱</span></div>
+              <div class="parada__texto">
+                <span class="parada__nivel">Nivel 1 · 1 día</span>
+                <h3>Cosecha</h3>
+                <p>Conversamos 30 minutos de tu negocio, tus clientes y lo que te hace único. Ahí está el grano.</p>
+                <p class="parada__recibes"><span aria-hidden="true">🎒</span> Te llevas <b>tu receta por escrito: qué lleva tu sitio y cuánto cuesta</b>.</p>
+              </div>
+            </li>
+            <li class="parada">
+              <div class="parada__punto" aria-hidden="true"><span>🔥</span></div>
+              <div class="parada__texto">
+                <span class="parada__nivel">Nivel 2 · 3 a 5 días</span>
+                <h3>Tueste</h3>
+                <p>Diseñamos tu página con la personalidad de tu marca. La ves y la apruebas antes de programar una sola línea.</p>
+                <p class="parada__recibes"><span aria-hidden="true">🎒</span> Te llevas <b>el diseño de tu página para revisar y pedir cambios</b>.</p>
+              </div>
+            </li>
+            <li class="parada">
+              <div class="parada__punto" aria-hidden="true"><span>⚙️</span></div>
+              <div class="parada__texto">
+                <span class="parada__nivel">Nivel 3 · 1 a 3 semanas</span>
+                <h3>Molienda</h3>
+                <p>Programamos a mano, línea por línea, y usamos IA para hacerlo más rápido y más inteligente.</p>
+                <p class="parada__recibes"><span aria-hidden="true">🎒</span> Te llevas <b>un enlace para ver tu sitio crecer cada semana</b>.</p>
+              </div>
+            </li>
+            <li class="parada">
+              <div class="parada__punto" aria-hidden="true"><span>☕</span></div>
+              <div class="parada__texto">
+                <span class="parada__nivel">Nivel final · 1 día</span>
+                <h3>Servido</h3>
+                <p>Publicamos tu sitio, lo dejamos listo para Google y te enseñamos a usarlo.</p>
+                <p class="parada__recibes"><span aria-hidden="true">🎒</span> Te llevas <b>tu sitio en línea y una guía para usarlo</b>.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="tu-mapa reveal" aria-labelledby="tu-mapa-titulo">
+          <h3 id="tu-mapa-titulo">El mapa de tu proyecto</h3>
+          <ol class="tu-mapa__pasos">
+            <li class="tu-mapa__aqui"><span class="tu-mapa__icono" aria-hidden="true">💡</span><b>Idea</b><small>Lo que traes</small><span class="tu-mapa__pin">Tú estás aquí</span></li>
+            <li><span class="tu-mapa__icono" aria-hidden="true">🎨</span><b>Diseño</b><small>Tu marca, tu estilo</small></li>
+            <li><span class="tu-mapa__icono" aria-hidden="true">💻</span><b>Programación</b><small>Hecho a mano</small></li>
+            <li><span class="tu-mapa__icono" aria-hidden="true">🚀</span><b>Lanzamiento</b><small>En línea y en Google</small></li>
+            <li><span class="tu-mapa__icono" aria-hidden="true">📈</span><b>Crecer</b><small>Visitas y clientes</small></li>
+          </ol>
+          <p class="tu-mapa__pie">Hoy estás con una idea. El siguiente paso es una conversación de 30 minutos.</p>
+          <p class="tu-mapa__botones"><button class="btn btn--primary" type="button" data-open-assistant>Empezar mi camino</button> <a class="btn btn--ghost" href="servicios.html#prepara">☕ Prepara tu café</a></p>
+        </div>
       </div>
     </section>
 

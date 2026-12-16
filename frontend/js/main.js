@@ -2,7 +2,7 @@
    KaFeIA — Interacción del sitio
    1) Menú móvil   2) Animaciones al hacer scroll
    3) Formulario de contacto   4) Asistente "Cuéntame tu proyecto"
-   5) Taza, comparador "la plantilla despierta" y ruta del grano
+   5) Taza, comparador "la plantilla despierta" y camino del grano
    6) Juego "Prepara tu café": arma tu sitio y mira el precio
    ========================================================= */
 
@@ -22,7 +22,7 @@ const waLink = (text) =>
 document.addEventListener("DOMContentLoaded", () => {
   initHeroArt();
   initComparador();
-  initRuta();
+  initCamino();
   initMenu();
   initReveal();
   initYear();
@@ -402,37 +402,88 @@ function initComparador() {
   io.observe(fig);
 }
 
-// ---------- Ruta "del grano a la taza": la línea se llena con el scroll ----------
-function initRuta() {
-  const ruta = document.querySelector(".ruta");
-  if (!ruta) return;
-  const pasos = [...ruta.querySelectorAll(".ruta__paso")];
-  let actual = 0, meta = 0, corriendo = false;
+// ---------- Camino "del grano a la taza": el sendero se dibuja con el scroll y el ☕ lo recorre ----------
+function initCamino() {
+  const mapa = document.querySelector(".camino__mapa");
+  if (!mapa) return;
+  const svg = mapa.querySelector(".camino__svg");
+  const fondo = mapa.querySelector(".camino__fondo");
+  const trazo = mapa.querySelector(".camino__trazo");
+  const viajero = mapa.querySelector(".camino__viajero");
+  const paradas = [...mapa.querySelectorAll(".parada")];
+  if (!(svg instanceof SVGSVGElement) || !(trazo instanceof SVGPathElement) || !(fondo instanceof SVGPathElement)) return;
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let largo = 0, alturas = [], actual = 0, meta = 0, corriendo = false, previo = 0;
 
-  const medir = () => {
-    const r = ruta.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // 0 cuando la ruta asoma por abajo; 1 cuando su final pasa el 60% de la pantalla
-    meta = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
-    if (!corriendo) { corriendo = true; requestAnimationFrame(animar); }
+  // El sendero pasa por el centro de cada parada con curvas suaves (se rehace al cambiar el tamaño)
+  const trazar = () => {
+    const base = mapa.getBoundingClientRect();
+    const puntos = paradas.map((p) => {
+      const r = p.querySelector(".parada__punto").getBoundingClientRect();
+      return [r.left - base.left + r.width / 2, r.top - base.top + r.height / 2];
+    });
+    if (!puntos.length) return;
+    const angosto = window.innerWidth <= 760;
+    const inicio = [angosto ? puntos[0][0] : base.width / 2, 0];
+    const fin = [angosto ? puntos[puntos.length - 1][0] : base.width / 2, base.height];
+    const todos = [inicio, ...puntos, fin];
+    let d = `M${inicio[0]} ${inicio[1]}`;
+    for (let i = 1; i < todos.length; i++) {
+      const [x0, y0] = todos[i - 1];
+      const [x1, y1] = todos[i];
+      const dy = (y1 - y0) / 2;
+      const vaiven = angosto ? (i % 2 ? 34 : -34) : 0; // en el teléfono el sendero serpentea un poco
+      d += ` C${x0 + vaiven} ${y0 + dy} ${x1 + vaiven} ${y1 - dy} ${x1} ${y1}`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`);
+    fondo.setAttribute("d", d);
+    trazo.setAttribute("d", d);
+    largo = trazo.getTotalLength();
+    trazo.style.strokeDasharray = `${largo}`;
+    alturas = puntos.map((p) => p[1]);
+    pintar();
   };
-  let previo = performance.now();
+
+  const pintar = () => {
+    if (!largo) return;
+    trazo.style.strokeDashoffset = `${largo * (1 - actual)}`;
+    const punto = trazo.getPointAtLength(largo * actual);
+    if (viajero) viajero.style.transform = `translate(${punto.x.toFixed(1)}px, ${punto.y.toFixed(1)}px)`;
+    // Llegaste a una parada cuando el ☕ pasa por su altura; la última alcanzada dice «Estás aquí»
+    let ultima = -1;
+    paradas.forEach((p, i) => {
+      const llego = punto.y >= alturas[i] - 6;
+      p.classList.toggle("listo", llego);
+      if (llego) ultima = i;
+    });
+    paradas.forEach((p, i) => p.classList.toggle("actual", i === ultima));
+  };
+
   const animar = (t) => {
     const dt = Math.min(0.05, (t - previo) / 1000);
     previo = t;
-    actual += (meta - actual) * (1 - Math.exp(-dt * 6)); // amortiguado: nada de saltos
-    ruta.style.setProperty("--avance", actual.toFixed(4));
-    pasos.forEach((p, i) => p.classList.toggle("listo", actual >= (i / (pasos.length - 1)) * 0.98 - 0.02));
-    if (Math.abs(meta - actual) > 0.001) requestAnimationFrame(animar);
+    actual += (meta - actual) * (1 - Math.exp(-dt * 5)); // amortiguado: el ☕ camina, no salta
+    pintar();
+    if (Math.abs(meta - actual) > 0.0005) requestAnimationFrame(animar);
     else corriendo = false;
   };
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    ruta.style.setProperty("--avance", "1");
-    pasos.forEach((p) => p.classList.add("listo"));
+  const medir = () => {
+    const r = mapa.getBoundingClientRect();
+    // 0 cuando el mapa asoma; 1 cuando su final cruza el 60 % de la pantalla: el ☕ va a la altura de tus ojos
+    meta = Math.max(0, Math.min(1, (window.innerHeight * 0.6 - r.top) / r.height));
+    if (!corriendo) { corriendo = true; previo = performance.now(); requestAnimationFrame(animar); }
+  };
+
+  if (quieto) {
+    actual = 1;
+    trazar();
+    window.addEventListener("resize", trazar);
     return;
   }
   window.addEventListener("scroll", medir, { passive: true });
-  window.addEventListener("resize", medir);
+  window.addEventListener("resize", () => { trazar(); medir(); });
+  (document.fonts?.ready ?? Promise.resolve()).then(() => { trazar(); medir(); });
+  trazar();
   medir();
 }
 
