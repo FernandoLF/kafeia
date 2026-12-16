@@ -393,7 +393,8 @@ INDEX = """  <main id="main">
               <h3>Páginas web</h3>
               <ul>
                 <li><a href="servicios.html#landing"><span class="pz-nombre">Landing page</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q2,500</span></a><small>Un shot de impacto: una sola página con un objetivo.</small></li>
-                <li class="pz-favorita"><a href="servicios.html#sitios"><span class="pz-nombre">Sitio web</span><span class="pz-nota">¡la favorita!</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q4,500</span></a><small>El clásico de la casa: tu empresa completa, hasta 5 páginas.</small></li>
+                <li><a href="servicios.html#sitios"><span class="pz-nombre">Sitio web</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q4,500</span></a><small>El clásico de la casa: tu empresa completa, hasta 5 páginas.</small></li>
+                <li class="pz-favorita"><a href="servicios.html#premium"><span class="pz-nombre">★ Sitio Premium</span><span class="pz-nota">¡la que enamora!</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q7,500</span></a><small>Con espuma y arte latte: 3D, sonido y experiencias que se sienten.</small></li>
                 <li><a href="servicios.html#tienda"><span class="pz-nombre">Tienda en línea</span><span class="pz-puntos"></span><span class="pz-precio"><small>desde</small> Q8,000</span></a><small>Doble carga: catálogo, carrito y pagos las 24 horas.</small></li>
               </ul>
             </div>
@@ -407,7 +408,7 @@ INDEX = """  <main id="main">
               </ul>
             </div>
           </div>
-          <p class="pizarra__pie">Todo preparado al momento. Nada de plantillas recalentadas.</p>
+          <p class="pizarra__pie">Todo preparado al momento. Nada de plantillas recalentadas. <a href="servicios.html#prepara">¿Lo armas tú? Prepara tu café →</a></p>
         </div>
         <p class="pricing-note reveal">Precios en quetzales, pago único en páginas web. ¿Fuera de Guatemala? Te cotizamos en dólares.</p>
       </div>
@@ -447,12 +448,13 @@ SERVICIOS = """  <main id="main">
       <div class="container">
         <span class="eyebrow">Páginas web</span>
         <h1>Elige el paquete <span class="gradient-text">para tu negocio</span></h1>
-        <p class="lead">Tres paquetes con precio claro desde el inicio. Todos programados a la medida, sin plantillas. El precio final depende del contenido y las funciones extra que necesites.</p>
+        <p class="lead">Cuatro paquetes con precio claro desde el inicio. Todos llevan nuestro sello: programados a la medida, sin plantillas, con detalles que se notan. El precio final depende del contenido y las funciones extra que necesites.</p>
+        <p><a class="btn btn--ghost" href="#prepara">☕ Prepara tu sitio como un café</a></p>
       </div>
     </section>
 
     <section class="section" style="padding-top:20px">
-      <div class="container grid grid-3 pricing">
+      <div class="container grid grid-4 pricing">
         <article class="card plan reveal" id="landing">
           <div class="card__icon">🚀</div>
           <h2>Landing page</h2>
@@ -467,8 +469,7 @@ SERVICIOS = """  <main id="main">
           <p class="plan__time">⏱ Lista en 1 a 2 semanas</p>
           <a class="btn btn--ghost" href="#" data-wa="¡Hola KaFeIA! Me interesa el paquete Landing page.">Quiero mi landing</a>
         </article>
-        <article class="card card--featured plan reveal" id="sitios">
-          <span class="plan__badge">Más elegido</span>
+        <article class="card plan reveal" id="sitios">
           <div class="card__icon">🌐</div>
           <h2>Sitio web</h2>
           <p class="plan__what">Tu empresa completa en internet, con varias páginas y un diseño que refleja tu marca.</p>
@@ -480,7 +481,22 @@ SERVICIOS = """  <main id="main">
             <li>Opcional: asistente con IA</li>
           </ul>
           <p class="plan__time">⏱ Listo en 3 a 4 semanas</p>
-          <a class="btn btn--primary" href="#" data-wa="¡Hola KaFeIA! Me interesa el paquete Sitio web.">Quiero mi sitio web</a>
+          <a class="btn btn--ghost" href="#" data-wa="¡Hola KaFeIA! Me interesa el paquete Sitio web.">Quiero mi sitio web</a>
+        </article>
+        <article class="card card--featured plan plan--premium reveal" id="premium">
+          <span class="plan__badge">★ La que enamora</span>
+          <div class="card__icon">✨</div>
+          <h2>Sitio Premium</h2>
+          <p class="plan__what">Tu sitio no solo se ve: se vive. Tus clientes sienten tu marca desde el primer segundo.</p>
+          <p class="plan__price"><small>desde</small> Q7,500 <small>pago único</small></p>
+          <ul>
+            <li>Todo lo del sitio web</li>
+            <li>Experiencia a la medida: 3D, partículas o sonido ambiente</li>
+            <li>Interacciones que venden: planes, configuradores, recorridos</li>
+            <li>Mira ejemplos en el catálogo de demos</li>
+          </ul>
+          <p class="plan__time">⏱ Listo en 4 a 6 semanas</p>
+          <a class="btn btn--primary" href="#" data-wa="¡Hola KaFeIA! Me interesa el paquete Sitio Premium.">Quiero mi sitio Premium</a>
         </article>
         <article class="card plan reveal" id="tienda">
           <div class="card__icon">🛒</div>
@@ -500,7 +516,61 @@ SERVICIOS = """  <main id="main">
       <p class="container pricing-note reveal">Precios en quetzales. Dominio y hosting se cotizan aparte según tu proyecto. ¿Fuera de Guatemala? Te cotizamos en dólares.</p>
     </section>
 
-    <section class="section section--alt">
+    <section class="section section--alt cafe-juego" id="prepara">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Juega y cotiza</span>
+          <h2>Prepara tu sitio <span class="gradient-text">como un café</span></h2>
+          <p>Elige la base, agrega ingredientes y mira cómo se llena tu taza. Con dos ingredientes ★ se desbloquea el Premium.</p>
+        </div>
+        <div class="cafe reveal" data-nivel="landing">
+          <div class="cafe__taza">
+            <div class="cafe__escena" aria-hidden="true">
+              <span class="cafe__vapor"><i></i><i></i><i></i></span>
+              <span class="cafe__estrella">★</span>
+              <div class="cafe__vaso">
+                <span class="cafe__liquido"></span>
+                <span class="cafe__espuma"></span>
+                <span class="cafe__caen"></span>
+              </div>
+              <span class="cafe__asa"></span>
+              <span class="cafe__plato"></span>
+            </div>
+            <p class="cafe__nivel" aria-live="polite"><span class="cafe__nivel-nombre">Landing</span></p>
+            <p class="cafe__mini" aria-hidden="true">Q2,500</p>
+            <p class="cafe__aroma"><span class="cafe__puntos" aria-hidden="true"><i></i><i></i></span> <span class="cafe__falta">Agrega 2 ingredientes ★ para el Premium</span></p>
+          </div>
+          <div class="cafe__menu">
+            <h3 class="cafe__paso"><span>1</span> Elige tu base</h3>
+            <div class="cafe__bases" role="radiogroup" aria-label="Base de tu sitio">
+              <button class="cafe__base" type="button" role="radio" aria-checked="true" data-base="landing"><b>☕ Espresso</b><span>Landing · 1 página</span><small>Q2,500</small></button>
+              <button class="cafe__base" type="button" role="radio" aria-checked="false" data-base="sitio"><b>☕ Americano</b><span>Sitio web · 5 páginas</span><small>Q4,500</small></button>
+              <button class="cafe__base" type="button" role="radio" aria-checked="false" data-base="tienda"><b>☕ Doble carga</b><span>Tienda en línea</span><small>Q8,000</small></button>
+            </div>
+            <h3 class="cafe__paso"><span>2</span> Agrega ingredientes</h3>
+            <ul class="cafe__ingredientes">
+              <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="ia"><span aria-hidden="true">🤖</span><b>Asistente con IA</b><small>+Q1,500</small></button></li>
+              <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="reservas"><span aria-hidden="true">📅</span><b>Reservas o citas</b><small>+Q1,200</small></button></li>
+              <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="idioma"><span aria-hidden="true">🌎</span><b>Segundo idioma</b><small>+Q800</small></button></li>
+              <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="textos"><span aria-hidden="true">✍️</span><b>Textos por nosotros</b><small>+Q600</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="particulas"><span aria-hidden="true">✨</span><b>Animación y partículas ★</b><small>+Q1,500</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="sonido"><span aria-hidden="true">🎧</span><b>Sonido ambiente 3D ★</b><small>+Q1,000</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="escena3d"><span aria-hidden="true">🧊</span><b>Escena en 3D ★</b><small>+Q2,500</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="juego"><span aria-hidden="true">🎮</span><b>Experiencia interactiva ★</b><small>+Q2,000</small></button></li>
+            </ul>
+            <div class="cafe__cuenta">
+              <p class="cafe__total"><small>Tu taza</small> <b>Q2,500</b></p>
+              <p class="cafe__premio">★ ¡Premium desbloqueado! Tu sitio se va a sentir.</p>
+              <a class="btn btn--primary cafe__pedir" href="#" data-open-assistant data-asistente="">Enviar mi pedido</a>
+              <a class="cafe__wa" href="#" target="_blank" rel="noopener">o envíalo por WhatsApp</a>
+              <p class="cafe__nota">Precio estimado en quetzales; la cotización exacta te la damos al conocer tu proyecto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-head center reveal">
           <span class="eyebrow">Incluido en cada proyecto</span>
@@ -517,15 +587,16 @@ SERVICIOS = """  <main id="main">
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section--alt">
       <div class="container" style="max-width:820px">
         <div class="section-head center reveal">
           <span class="eyebrow">Preguntas frecuentes</span>
           <h2>Resolvemos tus dudas</h2>
         </div>
         <div class="faq reveal">
-          <details><summary>¿Cuánto cuesta un sitio web?</summary><p>La landing page empieza en Q2,500, el sitio web de 5 páginas en Q4,500 y la tienda en línea en Q8,000. El precio final depende del contenido y las funciones extra; te enviamos la cotización exacta sin compromiso.</p></details>
+          <details><summary>¿Cuánto cuesta un sitio web?</summary><p>La landing page empieza en Q2,500, el sitio web de 5 páginas en Q4,500, el sitio Premium en Q7,500 y la tienda en línea en Q8,000. El precio final depende del contenido y las funciones extra; te enviamos la cotización exacta sin compromiso.</p></details>
           <details><summary>¿Cuál es la diferencia entre landing page y sitio web?</summary><p>La landing page es una sola página con un objetivo, por ejemplo captar clientes de un anuncio. El sitio web tiene varias páginas (inicio, nosotros, servicios, contacto) y presenta a tu empresa completa.</p></details>
+          <details><summary>¿Qué tiene de especial el sitio Premium?</summary><p>Es una experiencia: el visitante toca, escucha y juega con tu marca (3D, partículas, sonido, configuradores). Todos nuestros niveles llevan el mismo cuidado; el Premium suma lo que hace que tu cliente no te olvide.</p></details>
           <details><summary>¿Cuánto tiempo tarda?</summary><p>Una landing page, de 1 a 2 semanas; un sitio web, de 3 a 4; una tienda en línea, de 5 a 8. Te damos fechas claras desde el inicio.</p></details>
           <details><summary>¿Trabajan con clientes fuera de Guatemala?</summary><p>¡Sí! Trabajamos de forma remota con clientes de Latinoamérica, Estados Unidos, Canadá y España.</p></details>
           <details><summary>¿Puedo renovar el sitio que ya tengo?</summary><p>Claro. Analizamos tu sitio actual y lo reconstruimos para que sea más rápido, moderno y fácil de encontrar.</p></details>
@@ -800,8 +871,8 @@ PAGES = [
     ("index.html", "KaFeIA | Código, café e IA para que tu marca despierte",
      "Páginas web y software a la medida que capturan la atención: tu marca cobra vida en internet y se diferencia. Sin plantillas, con IA. Desde Guatemala para todo el mundo hispanohablante.",
      INDEX, SCHEMA),
-    ("servicios.html", "Páginas web: landing page, sitio web y tienda en línea | KaFeIA",
-     "Paquetes de páginas web a la medida en Guatemala: landing page desde Q2,500, sitio web de 5 páginas desde Q4,500 y tienda en línea desde Q8,000.",
+    ("servicios.html", "Páginas web: landing page, sitio web, Premium y tienda en línea | KaFeIA",
+     "Paquetes de páginas web a la medida en Guatemala: landing page desde Q2,500, sitio web de 5 páginas desde Q4,500, sitio Premium desde Q7,500 y tienda en línea desde Q8,000. Arma el tuyo como un café.",
      SERVICIOS, ""),
     ("salones.html", "Software para salones de belleza | KaFeIA",
      "Sistema en línea para salones de belleza, barberías y spas: agenda, recordatorios por WhatsApp, clientes, cobros y comisiones, con la marca de tu salón.",
