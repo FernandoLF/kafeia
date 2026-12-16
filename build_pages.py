@@ -521,7 +521,7 @@ SERVICIOS = """  <main id="main">
         <div class="section-head center reveal">
           <span class="eyebrow">Juega y cotiza</span>
           <h2>Prepara tu sitio <span class="gradient-text">como un café</span></h2>
-          <p>Elige la base, agrega ingredientes y mira cómo se llena tu taza. Con dos ingredientes ★ se desbloquea el Premium.</p>
+          <p>Elige la base, agrega ingredientes y mira cómo se llena tu taza. Con cada ingrediente de más, la casa te regala algo. Con dos ★ se desbloquea el Premium.</p>
         </div>
         <div class="cafe reveal" data-nivel="landing">
           <div class="cafe__taza">
@@ -538,6 +538,7 @@ SERVICIOS = """  <main id="main">
             </div>
             <p class="cafe__nivel" aria-live="polite"><span class="cafe__nivel-nombre">Landing</span></p>
             <p class="cafe__mini" aria-hidden="true">Q2,500</p>
+            <p class="cafe__pista" aria-hidden="true"></p>
             <p class="cafe__aroma"><span class="cafe__puntos" aria-hidden="true"><i></i><i></i></span> <span class="cafe__falta">Agrega 2 ingredientes ★ para el Premium</span></p>
           </div>
           <div class="cafe__menu">
@@ -558,8 +559,27 @@ SERVICIOS = """  <main id="main">
               <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="escena3d"><span aria-hidden="true">🧊</span><b>Escena en 3D ★</b><small>+Q2,500</small></button></li>
               <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="juego"><span aria-hidden="true">🎮</span><b>Experiencia interactiva ★</b><small>+Q2,000</small></button></li>
             </ul>
+            <div class="regalos" aria-labelledby="regalos-titulo">
+              <h3 class="regalos__titulo" id="regalos-titulo">🎁 Regalos de la casa</h3>
+              <p class="regalos__siguiente" aria-live="polite"></p>
+              <ol class="regalos__lista">
+                <li class="regalo" data-desde="3"><span class="regalo__icono" aria-hidden="true">📍</span><b>Tu negocio en Google Maps</b><small>con 3 ingredientes</small></li>
+                <li class="regalo" data-desde="4"><span class="regalo__icono" aria-hidden="true">💬</span><b>Chatbot de preguntas frecuentes</b><small>con 4 ingredientes</small></li>
+                <li class="regalo" data-desde="5"><span class="regalo__icono" aria-hidden="true">📊</span><b>Estadísticas de tus visitas</b><small>con 5 ingredientes</small></li>
+                <li class="regalo" data-desde="6"><span class="regalo__icono" aria-hidden="true">🎁</span><b>1 mes de cambios gratis</b><small>con 6 ingredientes</small></li>
+              </ol>
+            </div>
+            <h3 class="cafe__paso"><span>3</span> ¿Un postre con tu café?</h3>
+            <p class="cafe__postre-pregunta">A todos les gusta un buen café con un buen postre. Estos acompañan a tu sitio:</p>
+            <ul class="cafe__ingredientes cafe__postres">
+              <li><button class="cafe__ing cafe__ing--postre" type="button" aria-pressed="false" data-postre="mantenimiento"><span aria-hidden="true">🍰</span><b>Mantenimiento mensual</b><small>+Q300/mes</small></button></li>
+              <li><button class="cafe__ing cafe__ing--postre" type="button" aria-pressed="false" data-postre="hosting"><span aria-hidden="true">🍪</span><b>Dominio y hosting, 1 año</b><small>+Q900</small></button></li>
+              <li><button class="cafe__ing cafe__ing--postre" type="button" aria-pressed="false" data-postre="logo"><span aria-hidden="true">🧁</span><b>Diseño de logo</b><small>+Q800</small></button></li>
+              <li><button class="cafe__ing cafe__ing--postre" type="button" aria-pressed="false" data-postre="redes"><span aria-hidden="true">🍫</span><b>Kit para redes sociales</b><small>+Q600</small></button></li>
+            </ul>
             <div class="cafe__cuenta">
-              <p class="cafe__total"><small>Tu taza</small> <b>Q2,500</b></p>
+              <p class="cafe__total"><small>Tu taza</small> <b>Q2,500</b> <span class="cafe__mes"></span></p>
+              <p class="cafe__resumen-regalos"></p>
               <p class="cafe__premio">★ ¡Premium desbloqueado! Tu sitio se va a sentir.</p>
               <a class="btn btn--primary cafe__pedir" href="#" data-open-assistant data-asistente="">Enviar mi pedido</a>
               <a class="cafe__wa" href="#" target="_blank" rel="noopener">o envíalo por WhatsApp</a>

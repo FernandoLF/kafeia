@@ -980,3 +980,31 @@ body::before {
   .cafe__vapor i, .cafe__gota { animation: none; }
   .cafe__liquido, .cafe__espuma { transition: none; }
 }
+
+/* Regalos de la casa y postres */
+.regalos { margin: -6px 0 28px; padding: 18px; border-radius: var(--radius); border: 1px dashed rgba(255, 211, 107, 0.35); background: rgba(255, 211, 107, 0.05); }
+.regalos__titulo { font-size: 1.05rem; margin: 0 0 4px; }
+.regalos__siguiente { margin: 0 0 12px; color: #ffd36b; font-weight: 600; font-size: 0.95rem; }
+.regalos__lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.regalo { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); opacity: 0.5; filter: grayscale(1); transition: opacity 0.5s, filter 0.5s, background 0.5s; }
+.regalo__icono { grid-row: span 2; font-size: 1.4rem; }
+.regalo b { font-size: 0.88rem; }
+.regalo small { color: var(--muted); font-size: 0.76rem; }
+.regalo { position: relative; }
+.regalo::after { content: "🔒"; position: absolute; right: 10px; top: 8px; font-size: 0.8rem; }
+.regalo.abierto { opacity: 1; filter: none; background: rgba(255, 211, 107, 0.14); }
+.regalo.abierto::after { content: "✓"; color: var(--hoja); font-weight: 700; }
+.regalo.recien { animation: regalo-pop 0.8s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes regalo-pop { 0% { scale: 0.85; } 50% { scale: 1.08; box-shadow: 0 0 30px rgba(255, 211, 107, 0.5); } 100% { scale: 1; } }
+.cafe__postre-pregunta { color: var(--muted); margin: -6px 0 14px; }
+.cafe__ing--postre[aria-pressed="true"] { border-color: #f3a6c0; background: rgba(243, 166, 192, 0.12); }
+.cafe__mes { font-family: var(--font-body); font-size: 1rem; color: var(--caramelo); font-weight: 600; }
+.cafe__resumen-regalos { margin: 0; color: #ffd36b; font-size: 0.88rem; }
+.cafe__resumen-regalos:empty { display: none; }
+.cafe__pista { display: none; }
+@media (max-width: 900px) {
+  .regalos__lista { grid-template-columns: 1fr; }
+  .cafe__escena { grid-row: span 4; }
+  .cafe__pista { display: block; margin: 0; font-size: 0.8rem; color: #ffd36b; font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { .regalo.recien { animation: none; } }
