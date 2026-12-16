@@ -549,15 +549,16 @@ SERVICIOS = """  <main id="main">
               <button class="cafe__base" type="button" role="radio" aria-checked="false" data-base="tienda"><b>☕ Doble carga</b><span>Tienda en línea</span><small>Q8,000</small></button>
             </div>
             <h3 class="cafe__paso"><span>2</span> Agrega ingredientes</h3>
+            <p class="sr-only" id="estrella-nota">Ingrediente ★ Premium</p>
             <ul class="cafe__ingredientes">
               <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="ia"><span aria-hidden="true">🤖</span><b>Asistente con IA</b><small>+Q1,500</small></button></li>
               <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="reservas"><span aria-hidden="true">📅</span><b>Reservas o citas</b><small>+Q1,200</small></button></li>
               <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="idioma"><span aria-hidden="true">🌎</span><b>Segundo idioma</b><small>+Q800</small></button></li>
               <li><button class="cafe__ing" type="button" aria-pressed="false" data-ing="textos"><span aria-hidden="true">✍️</span><b>Textos por nosotros</b><small>+Q600</small></button></li>
-              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="particulas"><span aria-hidden="true">✨</span><b>Animación y partículas ★</b><small>+Q1,500</small></button></li>
-              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="sonido"><span aria-hidden="true">🎧</span><b>Sonido ambiente 3D ★</b><small>+Q1,000</small></button></li>
-              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="escena3d"><span aria-hidden="true">🧊</span><b>Escena en 3D ★</b><small>+Q2,500</small></button></li>
-              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" data-ing="juego"><span aria-hidden="true">🎮</span><b>Experiencia interactiva ★</b><small>+Q2,000</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" aria-describedby="estrella-nota" data-ing="particulas"><span aria-hidden="true">✨</span><b>Animación y partículas</b><small>+Q1,500</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" aria-describedby="estrella-nota" data-ing="sonido"><span aria-hidden="true">🎧</span><b>Sonido ambiente 3D</b><small>+Q1,000</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" aria-describedby="estrella-nota" data-ing="escena3d"><span aria-hidden="true">🧊</span><b>Escena en 3D</b><small>+Q2,500</small></button></li>
+              <li><button class="cafe__ing cafe__ing--estrella" type="button" aria-pressed="false" aria-describedby="estrella-nota" data-ing="juego"><span aria-hidden="true">🎮</span><b>Experiencia interactiva</b><small>+Q2,000</small></button></li>
             </ul>
             <div class="regalos" aria-labelledby="regalos-titulo">
               <h3 class="regalos__titulo" id="regalos-titulo">🎁 Regalos de la casa</h3>
